@@ -1,0 +1,476 @@
+/**
+ * Gap-closing content after auditing 往年QE (2020, 2021, 2022, 2022-11)
+ * and Kurose CN-7th solutions PDF (methods rewritten; not copied).
+ */
+export const gapLessons = {
+
+  'm-primer': {
+    id: 'm-primer',
+    course: 'cs5489',
+    title: 'CS5489 words you will need (absolute beginner)',
+    minutes: 45,
+    concepts: [
+      {
+        heading: 'Start here before any CNN table',
+        body: 'Open Past-paper studio and complete the primer cards from top to bottom. Do not memorise jargon first. Learn the everyday meaning, then the exam word. Softmax, ReLU, MaxPool, flatten, dense layers, logits, cross-entropy, and argmax are all explained there with tiny number examples.',
+      },
+      {
+        heading: 'What success looks like today',
+        body: 'You can explain, in your own words, how a photo becomes numbers, how a CNN scans patches, how ReLU and MaxPool change numbers, how softmax makes shares that add to 1, and how we pick the largest share as the predicted class.',
+      },
+    ],
+    formulas: [
+      'out = floor((in + 2p − k)/s) + 1   (grid size after a filter/pool step)',
+      'Flatten length = height × width × channels',
+      'Predicted class = class with largest softmax probability',
+    ],
+    worked: {
+      title: 'Tiny softmax check (from the primer)',
+      steps: [
+        'Raw scores 2.0, 1.0, 0.1 → after softmax about 0.66, 0.24, 0.10.',
+        'They add to 1.',
+        'Predicted class is the first one (largest share).',
+      ],
+    },
+  },
+  'n-segmentation': {
+    id: 'n-segmentation',
+    course: 'cs5222',
+    title: 'Store-and-forward vs message segmentation',
+    minutes: 40,
+    concepts: [
+      {
+        heading: 'Why this appears on the QE',
+        body: '2021 Q1a is a classic Kurose-style calculation: one long message versus many packets across store-and-forward hops. You must compute hop-by-hop transmission times and see pipelining savings.',
+      },
+      {
+        heading: 'Method (original rewrite of the standard approach)',
+        body: 'Without segmentation, each hop must fully receive the whole message before forwarding. Total time ≈ (#hops) · (L_message / R) when prop/queue/proc are ignored. With packets of size L_p, the first packet takes (#hops)·(L_p/R) to arrive; then roughly one packet completes every L_p/R. Last-packet arrival ≈ (#hops)·(L_p/R) + (N_packets−1)·(L_p/R).',
+      },
+      {
+        heading: 'Pros / cons to memorise',
+        body: 'Pros: lower end-to-end delay via pipelining; smaller retransmission units on bit errors; fairer queuing behind huge transfers. Cons: reordering/reassembly; more header overhead.',
+      },
+    ],
+    formulas: [
+      'No segmentation (ignore prop): T ≈ H · (L / R)',
+      'With N packets of size Lp: T ≈ H·(Lp/R) + (N−1)·(Lp/R)',
+    ],
+    worked: {
+      title: '2021 Q1a style numbers (rewritten)',
+      steps: [
+        'Message 8×10^6 bits, R=2 Mbps, H=3 hops (source–switch–switch–dest pattern as in the figure).',
+        'No segmentation: 8e6/2e6 = 4 s per hop → 12 s end-to-end.',
+        '800 packets × 10,000 bits: Lp/R = 5 ms. First packet end-to-end 15 ms; then 799×5 ms → about 4.01 s.',
+      ],
+    },
+  },
+  'n-cache-access': {
+    id: 'n-cache-access',
+    course: 'cs5222',
+    title: 'Access-link delay and institutional web cache',
+    minutes: 45,
+    concepts: [
+      {
+        heading: 'QE pattern',
+        body: '2020 Q1e uses the Kurose institutional network model: average access delay Δ/(1−Δβ) plus Internet RTT, then a cache miss-rate mix.',
+      },
+      {
+        heading: 'Method',
+        body: 'Δ = average object transmission time on the access link = (avg object bits) / (access rate). β = object arrival rate on that link. Traffic intensity ρ = Δβ. Access delay ≈ Δ/(1−ρ) for ρ<1. Total response ≈ access delay + Internet delay. With cache miss rate m: hits contribute ~0 LAN delay; misses see reduced intensity m·ρ on the access link, then average over hit/miss.',
+      },
+    ],
+    formulas: [
+      'Δ = L_avg / R_access',
+      'access delay ≈ Δ / (1 − Δβ)   (for Δβ < 1)',
+      'with cache miss rate m: use intensity m·Δβ for access delay on misses; average = (1−m)·0 + m·(access_miss + InternetDelay)',
+    ],
+    worked: {
+      title: '2020 Q1e style (numbers aligned to that paper)',
+      steps: [
+        'L=800 kb = 8×10^5 bits, R=16 Mbps, β=15 /s, Internet delay=3 s.',
+        'Δ = 8e5/16e6 = 0.05 s. ρ=Δβ=0.75. Access delay=0.05/(1−0.75)=0.2 s. Total=0.2+3=3.2 s.',
+        'Miss rate 0.4: intensity 0.4·0.75=0.3. Access_miss=0.05/(1−0.3)≈0.071 s. Miss total≈3.071 s. Average≈0.4·3.071≈1.23 s.',
+      ],
+    },
+  },
+  'n-http-tx': {
+    id: 'n-http-tx',
+    course: 'cs5222',
+    title: 'HTTP timing with transmission delay',
+    minutes: 40,
+    concepts: [
+      {
+        heading: 'QE pattern',
+        body: '2022-11 Q1b includes object sizes and link rate, not only RTT counts. Non-persistent serial needs a new TCP setup per object; persistent reuses the connection. Always add L/R when the paper gives sizes.',
+      },
+      {
+        heading: 'Method',
+        body: 'Non-persistent, 1 connection: for each object, about 2 RTT (handshake+GET/response) plus transmission of that object (and often the handshake ACKs are folded into the RTT accounting the paper expects). Persistent: one handshake for the base page, then one RTT+tx per additional object (no new handshake). Parallel non-persistent overlaps several handshakes/transfers up to the parallel limit.',
+      },
+    ],
+    formulas: [
+      'tx = L / R',
+      'Non-persist serial (common exam accounting): Σ_objects (2·RTT + L_i/R) with DNS extra if required',
+      'Persistent (no DNS): (2·RTT + L_html/R) + Σ_extra (RTT + L_j/R)   [check the paper’s exact handshake counting]',
+    ],
+    worked: {
+      title: '2022-11 Q1b style',
+      steps: [
+        'HTML 1 KB, five images 50 KB each, R=1 Mbps, RTT=100 ms. Use 1 KB=8000 bits if the paper uses that convention, or 1 kbyte=1024×8 as stated; follow the paper note (M=10^6, k=10^3).',
+        'With k=10^3: HTML=8000 bits → 8 ms tx; each image=400,000 bits → 400 ms tx.',
+        'Non-persist: 6 objects × (2·100 ms + tx_i). Persistent: handshake once then request/response per object without new handshakes.',
+      ],
+    },
+  },
+  'n-gbn-sr': {
+    id: 'n-gbn-sr',
+    course: 'cs5222',
+    title: 'Go-Back-N vs Selective Repeat ACKs',
+    minutes: 35,
+    concepts: [
+      {
+        heading: 'QE pattern',
+        body: '2022-11 Q1c asks which ACKs the sender sees if pkt5 is lost under GBN versus SR, window 8, packets 0..7.',
+      },
+      {
+        heading: 'Method',
+        body: 'GBN uses cumulative ACK of the next expected in-order byte/packet. After loss of pkt5, receiver keeps ACKing 5 (or ACK4 depending on ACK numbering convention in the course figure). Packets 6–7 may arrive but are discarded by classic GBN receiver, so no new cumulative progress. SR buffers out-of-order and ACKs individually, so pkt6 and pkt7 can be ACKed even if 5 is missing.',
+      },
+    ],
+    formulas: [
+      'GBN: cumulative ACK; loss freezes the cumulative point',
+      'SR: per-packet ACK; window advances on individual successes',
+    ],
+    worked: {
+      title: 'Window 8, lose pkt5 (conceptual answer skeleton)',
+      steps: [
+        'Sender emits pkt0..pkt7.',
+        'GBN: ACKs advance while 0..4 succeed; after loss of 5, repeated ACK for next-expected 5; pkt6/7 do not advance cumulative ACK.',
+        'SR: individual ACKs for 0..4,6,7; missing ACK for 5 until retransmission.',
+      ],
+    },
+  },
+  'n-aloha-mac': {
+    id: 'n-aloha-mac',
+    course: 'cs5222',
+    title: 'ALOHA, slotted ALOHA, CSMA, CSMA/CD',
+    minutes: 40,
+    concepts: [
+      {
+        heading: 'QE pattern',
+        body: '2021 Q1e is numerical slotted ALOHA efficiency for 4 nodes. 2022-11 Q1f asks short definitions of ALOHA, slotted ALOHA, CSMA, CSMA/CD.',
+      },
+      {
+        heading: 'Slotted ALOHA efficiency',
+        body: 'N nodes, each transmits with probability p in a slot. Success probability for the system is N p (1−p)^{N−1}. Maximise over p: optimal p*=1/N, max efficiency (1−1/N)^{N−1} → 1/e as N→∞. Pure ALOHA has a larger vulnerable period, so lower efficiency.',
+      },
+    ],
+    formulas: [
+      'P(success) = N p (1−p)^{N−1}',
+      'p* = 1/N',
+      'η_max = (1−1/N)^{N−1}',
+    ],
+    worked: {
+      title: 'Four-node slotted ALOHA (2021 style)',
+      steps: [
+        'η(p)=4p(1−p)^3.',
+        'dη/dp=0 → p*=1/4.',
+        'η*=4·(1/4)·(3/4)^3 = (3/4)^3 = 27/64 ≈ 0.422.',
+        'Pure ALOHA lower because vulnerability is about 2 frame times.',
+      ],
+    },
+  },
+  'n-prefix-arp': {
+    id: 'n-prefix-arp',
+    course: 'cs5222',
+    title: 'Longest-prefix tables and ARP/MAC framing',
+    minutes: 40,
+    concepts: [
+      {
+        heading: 'Prefix tables',
+        body: '2021 Q1d and 2022 Q1d: given short prefixes on 8-bit addresses, list address ranges and counts per interface. Method: write all 8-bit strings matching the prefix; “Otherwise” gets the leftovers. Count = 2^{8−prefixlen}.',
+      },
+      {
+        heading: 'ARP / same-subnet vs remote',
+        body: '2022 Q1e: if destination is on another subnet, host sends to default router MAC with destination IP still the remote host. ARP is used for on-link next hops, not for far IP MACs across routers.',
+      },
+    ],
+    formulas: [
+      'Addresses covered by prefix of length ℓ in an n-bit space: 2^{n−ℓ}',
+      'On-link delivery: dest MAC = target; remote: dest MAC = gateway, dest IP unchanged',
+    ],
+    worked: {
+      title: 'Tiny 8-bit longest-prefix drill',
+      steps: [
+        'Prefixes 00→IF0, 01→IF1, 100→IF2, else IF3.',
+        'IF0: 00000000–00111111 (64 addrs). IF1: 01000000–01111111 (64). IF2: 10000000–10011111 (32). IF3: remaining 96.',
+      ],
+    },
+  },
+  'n-e2e-numeric': {
+    id: 'n-e2e-numeric',
+    course: 'cs5222',
+    title: 'End-to-end delay with prop, proc, and tx',
+    minutes: 30,
+    concepts: [
+      {
+        heading: 'QE pattern',
+        body: '2022-11 Q1a and 2020 Q1c: sum transmission on each link, propagation on each link, and per-switch processing. Cut-through variants change when tx can start.',
+      },
+    ],
+    formulas: [
+      'Store-and-forward: d = Σ (L/R_i) + Σ (d_prop,i) + Σ d_proc',
+      'd_prop = distance / s',
+    ],
+    worked: {
+      title: '2022-11 Q1a style',
+      steps: [
+        'L=1500 B=12000 bits; three links @ 2 Mbps → each tx=6 ms; two switches → proc 2×3=6 ms.',
+        'Distances 5000+4000+1000 km at 2.5e8 m/s → prop=(10^7 m)/(2.5e8)=40 ms total.',
+        'Total ≈ 3·6 + 6 + 40 = 64 ms.',
+      ],
+    },
+  },
+  'm-5489-exam-pattern': {
+    id: 'm-5489-exam-pattern',
+    course: 'cs5489',
+    title: 'CS5489 written exam pattern (architecture table)',
+    minutes: 55,
+    concepts: [
+      {
+        heading: 'Before this pattern lesson',
+        body: 'Complete CS5489 words you will need in Past-paper studio. Then copy the clear (b.1)–(b.4) block. This lesson is a short checklist, not a first vocabulary class.',
+      },
+      {
+        heading: 'What every 往年QE part (b) shares',
+        body: '2020 apple detector, 2021 dolphin ID, 2022 bottle classifier, 2022-11 parked-car detector: (1) design a CNN with sizes and receptive fields, (2) label-preserving augmentation, (3) loss and/or train/val diagnosis, (4) a systems twist (sliding window, embedded GPU, many-class ID, multi-task heads).',
+      },
+      {
+        heading: 'How to write (b.1) under time pressure',
+        body: 'Pick an input (often patch size ≈ box size, or 256×256 full image). Stack Conv–ReLU–Pool blocks, write H×W×C after each layer with out=floor((in+2p−k)/s)+1, track RF, flatten, Dense, Softmax(#classes). Justify RGB vs gray, kernel sizes, and why deeper layers see object parts.',
+      },
+    ],
+    formulas: [
+      'out = floor((in + 2p − k)/s) + 1',
+      'CE = −Σ_c y_c log p_c',
+      'Binary case may use sigmoid + BCE',
+    ],
+    worked: {
+      title: 'Fresh analogue (not a past paper copy): factory fruit bruise detector',
+      steps: [
+        'Task: 128×128 RGB patch, 2 classes bruise/OK.',
+        'Example stack: Conv5-16 valid → 124×124×16 (RF5); Pool2 → 62×62×16; Conv3-32 valid → 60×60×32; Pool2 → 30×30×32; Conv3-64 same → 30×30×64; Pool2 → 15×15×64; Flatten 14400; Dense 128; Softmax/sigmoid head.',
+        'Then write aug, CE/BCE, and a curve-diagnosis paragraph.',
+      ],
+    },
+  },
+  'm-sliding-multitask': {
+    id: 'm-sliding-multitask',
+    course: 'cs5489',
+    title: 'Sliding-window detectors and multi-task heads',
+    minutes: 40,
+    concepts: [
+      {
+        heading: 'Sliding window (2020 / 2022-11 style)',
+        body: 'Disadvantages: huge redundant compute; awkward multi-scale; hard NMS/postprocess; slow on large images. Fixes: shared convolutional feature map (FCN-style), region proposals / modern detectors, image pyramids with shared backbone, cascade.',
+      },
+      {
+        heading: 'Many-class ID drawback (2021 style)',
+        body: 'Closed-set K-way softmax fails for new individuals and scales poorly. Fixes: metric learning / embedding + nearest neighbour, open-set recognition, pair/triplet losses, retrieval.',
+      },
+      {
+        heading: 'Multi-task extension (2022-11 style)',
+        body: 'Shared backbone; heads for detection/class, parking-compliance (classification), orientation (regression). Train with a weighted sum of CE and regression losses (e.g. smooth-L1).',
+      },
+    ],
+    formulas: [
+      'L_total = λ1 L_cls + λ2 L_park + λ3 L_angle',
+    ],
+    worked: {
+      title: 'Answer skeleton for a multi-task twist',
+      steps: [
+        'Keep CNN backbone.',
+        'Add classification head (CE) and angle head (regression).',
+        'State loss weights and that early layers stay shared.',
+      ],
+    },
+  },
+};
+
+/** Original past-paper-style practice (cite year/part as style only). */
+export const examAnalogues = [
+  {
+    id: 'pp-2020-csn',
+    year: '2020',
+    course: 'cs5222',
+    styleOf: '2020 Q1',
+    title: 'CSN studio: mux + delay + cache (2020 style)',
+    parts: [
+      {
+        id: 'a',
+        skill: 'calculation',
+        prompt: 'Six users share a 6 Mbps link. Each sends at 3 Mbps when active, active with p=0.25. Under packet switching, for which k does the queue grow? Write the expression for the fraction of time the queue grows (Binomial).',
+        method: 'Queue grows when 3k>6 ⇒ k≥3. Fraction = Σ_{k=3..6} C(6,k) 0.25^k 0.75^{6−k}.',
+      },
+      {
+        id: 'b',
+        skill: 'calculation',
+        prompt: 'Institutional access link 20 Mbps, avg object 1 Mb, arrival rate 12 /s, Internet delay 2.5 s. Compute Δ, ρ, access delay, total response. Then miss rate 0.5 cache: new average response.',
+        method: 'Δ=1e6/20e6=0.05; ρ=0.6; access=0.05/0.4=0.125; total=2.625 s. With m=0.5: ρ′=0.3; access_miss=0.05/0.7≈0.071; avg≈0.5*(0.071+2.5)≈1.286 s.',
+      },
+    ],
+  },
+  {
+    id: 'pp-2021-csn',
+    year: '2021',
+    course: 'cs5222',
+    styleOf: '2021 Q1',
+    title: 'CSN studio: segmentation + DNS/UDP + ALOHA (2021 style)',
+    parts: [
+      {
+        id: 'a',
+        skill: 'calculation',
+        prompt: 'Message 6×10^6 bits, three store-and-forward hops, R=1.5 Mbps. Time without segmentation? With 600 packets of 10,000 bits?',
+        method: 'No seg: 4 s/hop ×3 = 12 s. Packet tx=10kb/1.5Mbps≈6.67 ms; T≈3·6.67 + 599·6.67 ms ≈ 4.01 s.',
+      },
+      {
+        id: 'b',
+        skill: 'calculation',
+        prompt: 'Four nodes slotted ALOHA, each transmits with prob p. Efficiency? Optimal p? Compare qualitatively to pure ALOHA.',
+        method: 'η=4p(1−p)^3; p*=1/4; η*=27/64. Pure ALOHA lower.',
+      },
+      {
+        id: 'c',
+        skill: 'compare',
+        prompt: 'List two DNS services besides name→IP, and explain how DNS can load-balance web servers.',
+        method: 'Host aliasing, mail exchange, etc. Load balance via multiple A records / rotating answers across replicas.',
+      },
+    ],
+  },
+  {
+    id: 'pp-2022-csn',
+    year: '2022',
+    course: 'cs5222',
+    styleOf: '2022 Q1 / 2022-11 Q1',
+    title: 'CSN studio: HTTP+tx, TimeoutInterval, Reno, NAT, MAC (2022 style)',
+    parts: [
+      {
+        id: 'a',
+        skill: 'calculation',
+        prompt: 'End-to-end delay: L=1000 B, two switches (3 links), R=4 Mbps each, proc=2 ms/switch, distances 1500+1500+1500 km, s=3×10^8 m/s. No queueing. Compute total ms.',
+        method: 'tx each=2 ms → 6 ms; proc=4 ms; prop=3×(1.5e6/3e8)=15 ms; total 25 ms.',
+      },
+      {
+        id: 'b',
+        skill: 'calculation',
+        prompt: 'SampleRTT 100, 140, 120 ms. Start EstimatedRTT=110, DevRTT=10, α=0.125, β=0.25. Timeout after three updates?',
+        method: 'Iterate Dev then Estimated then Timeout=Est+4Dev after each sample (order as in Kurose).',
+      },
+      {
+        id: 'c',
+        skill: 'design',
+        prompt: 'From a Reno cwnd figure: mark slow-start intervals, CA intervals, whether loss at a marked round is timeout vs triple-dup, and ssthresh after the cut.',
+        method: 'Exponential→SS; linear→CA; drop to 1⇒timeout; cut to ~half without going to 1⇒fast recovery.',
+      },
+      {
+        id: 'd',
+        skill: 'definition',
+        prompt: 'NAT: function, two benefits, two drawbacks. Then one-line each: ALOHA, slotted ALOHA, CSMA, CSMA/CD.',
+        method: 'Rewrite private↔public bindings; benefits address saving/security obscurity; drawbacks end-to-end breakage, table state, P2P pain. MAC definitions as in lessons.',
+      },
+    ],
+  },
+  {
+    id: 'pp-5489-core',
+    year: '2020–2022-11',
+    course: 'cs5489',
+    styleOf: 'All CS5489 part (b)',
+    title: 'CS5489 studio: full written block (very similar pattern)',
+    parts: [
+      {
+        id: 'b1',
+        skill: 'design',
+        prompt: 'Fresh task: classify overhead drone patches 64×64 as bike / not-bike (2 classes), 250 labelled images. Write a full CNN architecture table with feature-map sizes and RF, plus loss.',
+        method: 'Same table discipline as QE_5489_answers_and_notes / past b.1. Use BCE or 2-way softmax CE.',
+      },
+      {
+        id: 'b2',
+        skill: 'design',
+        prompt: 'Specify augmentations that preserve bike labels (note: upside-down may be ok for overhead; flipping usually ok). State effect on generalisation.',
+        method: 'Geometric + colour jitter; increases effective N; reduces overfit.',
+      },
+      {
+        id: 'b3',
+        skill: 'compare',
+        prompt: 'Train acc → 99%, val acc peaks then falls. Name the failure mode and give ≥3 concrete fixes.',
+        method: 'Overfitting: more data/aug, dropout/weight decay, early stop, simpler net, regularisation.',
+      },
+      {
+        id: 'b4',
+        skill: 'design',
+        prompt: 'Either (i) sliding-window full-image detector disadvantages+fixes, or (ii) shrink for embedded GPU, or (iii) add heads for bike orientation regression.',
+        method: 'Match 2020 b.5 / 2022 b.4 / 2022-11 b.4 styles.',
+      },
+    ],
+  },
+];
+
+/**
+ * Coverage after gap update.
+ * status: covered | partial | missing
+ */
+export const coverageMatrix = [
+  // 2020 CSN
+  { year: '2020', q: 'Q1a', course: 'cs5222', topic: 'Statistical multiplexing / binomial queue-growth time', skill: 'calculation', status: 'covered', notes: 'Lesson n-packet-switch + daily/MC + studio' },
+  { year: '2020', q: 'Q1b', course: 'cs5222', topic: 'Open-ended TCP acceleration at edge (Bolt)', skill: 'design', status: 'partial', notes: 'TCP congestion/reliability covered; open-ended product design still needs your own examples' },
+  { year: '2020', q: 'Q1c', course: 'cs5222', topic: 'Cut-through/store-forward delay; batch queuing delay', skill: 'calculation', status: 'partial', notes: 'e2e delay lesson added; batch simultaneous-arrival queue formula still thin' },
+  { year: '2020', q: 'Q1d', course: 'cs5222', topic: 'Wireless offloading latency variability', skill: 'design', status: 'partial', notes: 'Conceptual wireless/congestion covered; open-ended systems design' },
+  { year: '2020', q: 'Q1e', course: 'cs5222', topic: 'Institutional cache / access delay Δ/(1−Δβ)', skill: 'calculation', status: 'covered', notes: 'New lesson n-cache-access + studio (Kurose Ch2 method)' },
+  // 2021 CSN
+  { year: '2021', q: 'Q1a', course: 'cs5222', topic: 'Message segmentation store-and-forward timing', skill: 'calculation', status: 'covered', notes: 'New lesson n-segmentation' },
+  { year: '2021', q: 'Q1b', course: 'cs5222', topic: 'DNS load balancing and DNS services', skill: 'definition', status: 'partial', notes: 'Mentioned in HTTP/DNS timing; not a full dedicated long-answer drill' },
+  { year: '2021', q: 'Q1c', course: 'cs5222', topic: 'UDP vs TCP control/delay; TCP vs IP address change', skill: 'compare', status: 'covered', notes: 'Transport lesson + quizzes' },
+  { year: '2021', q: 'Q1d', course: 'cs5222', topic: 'Forwarding vs routing; longest-prefix ranges', skill: 'calculation', status: 'covered', notes: 'New n-prefix-arp + prior network lesson' },
+  { year: '2021', q: 'Q1e', course: 'cs5222', topic: 'Slotted ALOHA efficiency (4 nodes)', skill: 'calculation', status: 'covered', notes: 'New n-aloha-mac' },
+  // 2022 CSN
+  { year: '2022', q: 'Q1a', course: 'cs5222', topic: 'Aggregate packet traffic vs voice-link capacity', skill: 'calculation', status: 'partial', notes: 'Ch1 traffic arithmetic practiced lightly in studio; less drill than mux' },
+  { year: '2022', q: 'Q1b', course: 'cs5222', topic: 'DNS RTTs + HTTP persistent/parallel timing', skill: 'calculation', status: 'covered', notes: 'HTTP lessons + n-http-tx' },
+  { year: '2022', q: 'Q1c', course: 'cs5222', topic: 'Four TCP reliable-transfer mechanisms', skill: 'definition', status: 'covered', notes: 'Core transport lesson' },
+  { year: '2022', q: 'Q1d', course: 'cs5222', topic: 'Longest-prefix table + SDN match fields', skill: 'calculation', status: 'covered', notes: 'n-prefix-arp + network lesson' },
+  { year: '2022', q: 'Q1e', course: 'cs5222', topic: 'ARP / IP+MAC addressing across router', skill: 'compare', status: 'covered', notes: 'n-prefix-arp' },
+  // 2022-11 CSN
+  { year: '2022-11', q: 'Q1a', course: 'cs5222', topic: 'Numeric e2e delay prop+proc+tx', skill: 'calculation', status: 'covered', notes: 'n-e2e-numeric' },
+  { year: '2022-11', q: 'Q1b', course: 'cs5222', topic: 'HTTP non-persist vs persist with tx', skill: 'calculation', status: 'covered', notes: 'n-http-tx' },
+  { year: '2022-11', q: 'Q1c', course: 'cs5222', topic: 'GBN vs SR ACKs; TimeoutInterval arithmetic', skill: 'calculation', status: 'covered', notes: 'n-gbn-sr + rtt charts/quizzes' },
+  { year: '2022-11', q: 'Q1d', course: 'cs5222', topic: 'TCP Reno cwnd figure reading', skill: 'calculation', status: 'covered', notes: 'Interactive cwnd + quizzes' },
+  { year: '2022-11', q: 'Q1e', course: 'cs5222', topic: 'NAT function/benefits/drawbacks', skill: 'definition', status: 'covered', notes: 'Network lesson + studio' },
+  { year: '2022-11', q: 'Q1f', course: 'cs5222', topic: 'ALOHA / slotted / CSMA / CSMA/CD definitions', skill: 'definition', status: 'covered', notes: 'n-aloha-mac' },
+  // CS5489 part b across years
+  { year: '2020', q: 'Q3b.1', course: 'cs5489', topic: 'CNN architecture + sizes for detector patch', skill: 'design', status: 'covered', notes: 'm-cnn + m-5489-exam-pattern + answers notes methods' },
+  { year: '2020', q: 'Q3b.2', course: 'cs5489', topic: 'Data augmentation choices/effects', skill: 'design', status: 'covered', notes: 'm-cnn-train' },
+  { year: '2020', q: 'Q3b.3', course: 'cs5489', topic: 'Loss function for CNN', skill: 'definition', status: 'covered', notes: 'CE/BCE in lessons/quizzes' },
+  { year: '2020', q: 'Q3b.4', course: 'cs5489', topic: 'Train/val curve diagnosis', skill: 'compare', status: 'covered', notes: 'Curves + diagnosis flow' },
+  { year: '2020', q: 'Q3b.5', course: 'cs5489', topic: 'Sliding-window detector disadvantages/fixes', skill: 'design', status: 'covered', notes: 'm-sliding-multitask' },
+  { year: '2021', q: 'Q3b.1', course: 'cs5489', topic: 'CNN for 50-class fine-grained ID + RF', skill: 'design', status: 'covered', notes: 'Same architecture drill' },
+  { year: '2021', q: 'Q3b.2', course: 'cs5489', topic: 'Augmentation (orientation-sensitive)', skill: 'design', status: 'covered', notes: 'Label-preserving aug stress-tested in quizzes' },
+  { year: '2021', q: 'Q3b.3', course: 'cs5489', topic: 'Overfitting causes and ≥3 fixes', skill: 'compare', status: 'covered', notes: 'm-cnn-train' },
+  { year: '2021', q: 'Q3b.4', course: 'cs5489', topic: 'Closed-set K-class ID limitation + redesign', skill: 'design', status: 'covered', notes: 'm-sliding-multitask metric-learning note' },
+  { year: '2022', q: 'Q3b.1', course: 'cs5489', topic: '3-class bottle CNN + RF table', skill: 'design', status: 'covered', notes: 'Aligned with QE_5489_answers_and_notes methods' },
+  { year: '2022', q: 'Q3b.2', course: 'cs5489', topic: 'Augmentation for oriented bottles', skill: 'design', status: 'covered', notes: 'Orientation caution' },
+  { year: '2022', q: 'Q3b.3', course: 'cs5489', topic: 'Curve problem diagnosis/fix', skill: 'compare', status: 'covered', notes: 'Plots + quizzes' },
+  { year: '2022', q: 'Q3b.4', course: 'cs5489', topic: 'Embedded GPU model compression', skill: 'design', status: 'covered', notes: 'm-cnn-train' },
+  { year: '2022-11', q: 'Q3b.1', course: 'cs5489', topic: 'Car patch CNN + loss', skill: 'design', status: 'covered', notes: 'Pattern lesson' },
+  { year: '2022-11', q: 'Q3b.2', course: 'cs5489', topic: 'Augmentation', skill: 'design', status: 'covered', notes: '' },
+  { year: '2022-11', q: 'Q3b.3', course: 'cs5489', topic: 'Curve diagnosis', skill: 'compare', status: 'covered', notes: '' },
+  { year: '2022-11', q: 'Q3b.4', course: 'cs5489', topic: 'Multi-task parked + orientation heads', skill: 'design', status: 'covered', notes: 'm-sliding-multitask' },
+  // CS5487 part a (optional)
+  { year: 'all', q: 'Q3a', course: 'cs5487', topic: 'MLE/MAP derivations (Gaussian/Poisson/regression)', skill: 'derivation', status: 'missing', notes: 'Out of CS5489 plan; only attempt if you switch to part (a)' },
+];
+
+export function coverageSummary() {
+  const rows = coverageMatrix.filter((r) => r.course === 'cs5222' || r.course === 'cs5489');
+  const tally = { covered: 0, partial: 0, missing: 0 };
+  rows.forEach((r) => { tally[r.status] += 1; });
+  return { total: rows.length, ...tally };
+}

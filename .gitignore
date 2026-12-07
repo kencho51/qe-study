@@ -1,0 +1,30 @@
+# dependencies & build
+node_modules/
+dist/
+.vite/
+
+# secrets / local env (never commit hashes of real passwords in shared notes either)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# CityU / exam materials must never enter this public repo
+sources/
+*.pdf
+*.PDF
+*.pptx
+*.PPTX
+*.pcap
+*.pcapng
+*.doc
+*.docx
+CN_solutions*
+**/往年QE*
+**/QualifyingExamination/**

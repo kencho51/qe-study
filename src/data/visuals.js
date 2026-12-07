@@ -1,0 +1,289 @@
+/** Extra visuals layered onto lessons (charts, diagrams, interactives). */
+export const lessonVisuals = {
+  'n-overview': {
+    diagrams: ['layers', 'delayPipe'],
+    charts: [
+      { name: 'delayStack', caption: 'Four delay components on one hop (example ms)' },
+      { name: 'throughputLoad', caption: 'Throughput rises then saturates; delay blows up near overload' },
+    ],
+    interactives: [],
+  },
+  'n-packet-switch': {
+    diagrams: ['mux'],
+    charts: [{ name: 'muxProb', caption: 'Binomial activity: red bars are states where the queue grows' }],
+    interactives: ['muxSlider'],
+  },
+  'n-http': {
+    diagrams: ['httpTimeline', 'httpPersistent'],
+    charts: [
+      { name: 'httpTimelineBars', caption: 'Non-persistent serial RTT slots (tx neglected)' },
+      { name: 'httpCompare', caption: 'Relative page time across HTTP modes' },
+    ],
+    interactives: [],
+  },
+  'n-transport': {
+    diagrams: ['tcpHandshake', 'tcpReliable'],
+    charts: [
+      { name: 'rttEstimate', caption: 'SampleRTT → EstimatedRTT → TimeoutInterval' },
+      { name: 'windowSlide', caption: 'Which packets sit inside the send window' },
+    ],
+    interactives: ['windowSlider'],
+  },
+  'n-congestion': {
+    diagrams: ['renoFlow', 'tcpReliable'],
+    charts: [
+      { name: 'cwndPlot', caption: 'Illustrative Reno cwnd path with dupACK and timeout' },
+      { name: 'throughputLoad', caption: 'Why congestion control exists: delay explodes as load nears capacity' },
+    ],
+    interactives: ['cwndSlider'],
+  },
+  'n-network': {
+    diagrams: ['forwardRoute', 'natFlow'],
+    charts: [
+      { name: 'natTableLoad', caption: 'NAT entry needs address/port/protocol state' },
+      { name: 'throughputLoad', caption: 'Routing/forwarding efficiency still meets congestion at high load' },
+    ],
+    interactives: [],
+  },
+  'n-link-wireless': {
+    diagrams: ['wifiAccess', 'layers'],
+    charts: [
+      { name: 'wirelessCollision', caption: 'Sense, defer, transmit, ACK (CSMA/CA sketch)' },
+      { name: 'delayStack', caption: 'Link delay still includes queue/tx/prop pieces below IP' },
+      { name: 'throughputLoad', caption: 'Shared wireless medium: load up, collisions/deferrals hurt useful throughput' },
+    ],
+    interactives: [],
+  },
+  'n-calc-bootcamp': {
+    diagrams: ['httpTimeline', 'tcpHandshake'],
+    charts: [
+      { name: 'httpCompare', caption: 'HTTP mode comparison' },
+      { name: 'rttEstimate', caption: 'RTT estimator drill' },
+      { name: 'muxProb', caption: 'Multiplexing probability drill' },
+    ],
+    interactives: ['muxSlider'],
+  },
+  'm-bayes': {
+    diagrams: ['bayesFlow'],
+    charts: [
+      { name: 'gaussianBoundary', caption: 'Two class-conditionals; decision sits near the crossover' },
+      { name: 'decision2d', caption: 'Linear separator in 2D feature space' },
+    ],
+    interactives: ['gaussSlider'],
+  },
+  'm-discriminative': {
+    diagrams: ['margin'],
+    charts: [
+      { name: 'sigmoidPlot', caption: 'Logistic sigmoid turns a score into a probability' },
+      { name: 'regPath', caption: 'Regularisation trades train fit vs validation error' },
+      { name: 'decision2d', caption: 'Linear decision boundary geometry' },
+    ],
+    interactives: ['sigmoidSlider'],
+  },
+  'm-nonlinear': {
+    diagrams: ['kernelMap', 'adaboost'],
+    charts: [{ name: 'boostError', caption: 'Boosting can drive train error down while val eventually rises' }],
+    interactives: [],
+  },
+  'm-regression': {
+    diagrams: ['diagFlow'],
+    charts: [
+      { name: 'lossCurves', caption: 'Overfitting: train keeps falling, validation rises' },
+      { name: 'underfitCurves', caption: 'Underfitting: both curves stay high' },
+    ],
+    interactives: ['lrSlider'],
+  },
+  'm-unsupervised': {
+    diagrams: ['emLoop'],
+    charts: [
+      { name: 'pcaVar', caption: 'Explained variance by principal component' },
+      { name: 'pcaScatter', caption: 'Data after a 2D PCA-style projection' },
+      { name: 'clusterScatter', caption: 'k-means style clusters and centroids' },
+      { name: 'kmeansInertia', caption: 'Elbow plot helps choose k' },
+    ],
+    interactives: ['kmeansSlider'],
+  },
+  'm-nn': {
+    diagrams: ['mlp', 'backprop'],
+    charts: [
+      { name: 'softmaxBars', caption: 'Softmax turns logits into class probabilities' },
+      { name: 'learningRateLoss', caption: 'Learning rate changes the loss trajectory' },
+    ],
+    interactives: ['lrSlider'],
+  },
+  'm-cnn': {
+    diagrams: ['cnnStack'],
+    charts: [
+      { name: 'rfGrowth', caption: 'Receptive field grows through conv/pool stages' },
+      { name: 'featureMapSize', caption: 'Spatial size shrinks while channels grow (sample path)' },
+      { name: 'softmaxBars', caption: 'Final 3-class softmax (bottle-style task)' },
+    ],
+    interactives: [],
+  },
+  'm-cnn-train': {
+    diagrams: ['diagFlow'],
+    charts: [
+      { name: 'overfitCurves', caption: 'Accuracy view of overfitting' },
+      { name: 'lossCurves', caption: 'Loss view of the same failure mode' },
+      { name: 'underfitCurves', caption: 'Contrast: underfitting' },
+    ],
+    interactives: ['lrSlider'],
+  },
+  'review-w1': {
+    diagrams: ['layers', 'bayesFlow', 'httpTimeline'],
+    charts: [
+      { name: 'reviewRadar', caption: 'Where week 1 effort concentrates' },
+      { name: 'muxProb', caption: 'Quick mux revisit' },
+      { name: 'gaussianBoundary', caption: 'Quick Bayes revisit' },
+    ],
+    interactives: ['muxSlider'],
+  },
+  'review-w2': {
+    diagrams: ['renoFlow', 'emLoop', 'mlp'],
+    charts: [
+      { name: 'reviewRadar2', caption: 'Where week 2 effort concentrates' },
+      { name: 'cwndPlot', caption: 'Reno revisit' },
+      { name: 'lossCurves', caption: 'Curve diagnosis revisit' },
+    ],
+    interactives: ['cwndSlider'],
+  },
+  'practice-csn': {
+    diagrams: ['renoFlow', 'httpTimeline', 'natFlow'],
+    charts: [
+      { name: 'cwndPlot', caption: 'Read events off the cwnd plot' },
+      { name: 'httpCompare', caption: 'HTTP timing comparison' },
+      { name: 'rttEstimate', caption: 'Timeout arithmetic graph' },
+    ],
+    interactives: ['cwndSlider'],
+  },
+  'practice-mnc': {
+    diagrams: ['cnnStack', 'diagFlow'],
+    charts: [
+      { name: 'rfGrowth', caption: 'RF checklist' },
+      { name: 'featureMapSize', caption: 'Shape checklist' },
+      { name: 'overfitCurves', caption: 'Diagnose before you write the fix' },
+    ],
+    interactives: [],
+  },
+  'remediation': {
+    diagrams: ['diagFlow', 'renoFlow'],
+    charts: [
+      { name: 'reviewRadar', caption: 'Revisit weak week-1 areas' },
+      { name: 'reviewRadar2', caption: 'Revisit weak week-2 areas' },
+      { name: 'cwndPlot', caption: 'Common weak spot: Reno intervals' },
+      { name: 'overfitCurves', caption: 'Common weak spot: curve reading' },
+    ],
+    interactives: ['cwndSlider', 'gaussSlider'],
+  },
+  'mock-exam': {
+    diagrams: ['examPick', 'cnnStack', 'renoFlow'],
+    charts: [
+      { name: 'cwndPlot', caption: 'Mock networks figure' },
+      { name: 'overfitCurves', caption: 'Mock ML figure' },
+      { name: 'httpCompare', caption: 'Mock HTTP comparison' },
+    ],
+    interactives: [],
+  },
+  'eve-review': {
+    diagrams: ['layers', 'renoFlow', 'cnnStack', 'examPick'],
+    charts: [
+      { name: 'rttEstimate', caption: 'Timeout formula graph' },
+      { name: 'rfGrowth', caption: 'RF formula graph' },
+      { name: 'softmaxBars', caption: 'Softmax reminder' },
+    ],
+    interactives: [],
+  },
+  'exam-day': {
+    diagrams: ['examPick'],
+    charts: [
+      { name: 'cwndPlot', caption: 'One calm networks figure' },
+      { name: 'overfitCurves', caption: 'One calm ML figure' },
+    ],
+    interactives: [],
+  },
+  'n-segmentation': {
+    diagrams: ['delayPipe'],
+    charts: [
+      { name: 'httpCompare', caption: 'Segmentation is another pipelining idea: overlap hop transmissions' },
+      { name: 'delayStack', caption: 'Per-hop transmission dominates these exam questions when prop is ignored' },
+    ],
+    interactives: [],
+  },
+  'n-cache-access': {
+    diagrams: ['httpPersistent'],
+    charts: [
+      { name: 'throughputLoad', caption: 'Access link intensity ρ=Δβ: delay explodes as ρ→1' },
+      { name: 'httpCompare', caption: 'Cache hits avoid the expensive access+Internet path' },
+    ],
+    interactives: [],
+  },
+  'n-http-tx': {
+    diagrams: ['httpTimeline', 'httpPersistent'],
+    charts: [
+      { name: 'httpTimelineBars', caption: 'Count handshakes carefully' },
+      { name: 'httpCompare', caption: 'Add L/R whenever sizes are given' },
+    ],
+    interactives: [],
+  },
+  'n-gbn-sr': {
+    diagrams: ['tcpReliable'],
+    charts: [{ name: 'windowSlide', caption: 'Pipeline window: which packets are outstanding' }],
+    interactives: ['windowSlider'],
+  },
+  'n-aloha-mac': {
+    diagrams: ['wifiAccess'],
+    charts: [
+      { name: 'wirelessCollision', caption: 'Random access timing sketch' },
+      { name: 'throughputLoad', caption: 'Efficiency vs load for shared media (illustrative)' },
+    ],
+    interactives: [],
+  },
+  'n-prefix-arp': {
+    diagrams: ['forwardRoute', 'natFlow'],
+    charts: [{ name: 'natTableLoad', caption: 'Statefulness appears in NAT; ARP caches are local' }],
+    interactives: [],
+  },
+  'n-e2e-numeric': {
+    diagrams: ['delayPipe'],
+    charts: [{ name: 'delayStack', caption: 'Add tx + prop + proc across the path' }],
+    interactives: [],
+  },
+  'm-5489-exam-pattern': {
+    diagrams: ['cnnStack'],
+    charts: [
+      { name: 'rfGrowth', caption: 'RF column in your architecture table' },
+      { name: 'featureMapSize', caption: 'H×W×C column in your architecture table' },
+      { name: 'softmaxBars', caption: 'Final head probabilities' },
+    ],
+    interactives: [],
+  },
+  'm-sliding-multitask': {
+    diagrams: ['cnnStack', 'diagFlow'],
+    charts: [
+      { name: 'overfitCurves', caption: 'Still diagnose curves before redesign' },
+      { name: 'featureMapSize', caption: 'Shared backbone then multiple heads' },
+    ],
+    interactives: [],
+  },
+  'm-primer': {
+    diagrams: ['mlp', 'cnnStack'],
+    charts: [
+      { name: 'softmaxBars', caption: 'After softmax, three shares that add to about 1. Pick the tallest bar.' },
+      { name: 'featureMapSize', caption: 'As the recipe goes deeper, the grid usually gets smaller while feature types grow.' },
+    ],
+    interactives: [],
+  },
+};
+
+export function visualsForLesson(lesson) {
+  const pack = lessonVisuals[lesson.id] || {};
+  const diagrams = [...(pack.diagrams || [])];
+  const charts = [...(pack.charts || [])];
+  const interactives = [...(pack.interactives || [])];
+  // backward compatible single fields from lesson object
+  if (lesson.diagram && !diagrams.includes(lesson.diagram)) diagrams.unshift(lesson.diagram);
+  if (lesson.chart && !charts.some((c) => c.name === lesson.chart)) {
+    charts.unshift({ name: lesson.chart, caption: '' });
+  }
+  return { diagrams, charts, interactives };
+}
