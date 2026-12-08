@@ -16,7 +16,7 @@ export const schedule = [
     lessonIds: ['m-primer', 'm-nn', 'm-cnn', 'm-5489-exam-pattern'],
     checkpointIds: ['q-m-nn', 'q-m-cnn'],
     dailyQuizId: 'daily-d22',
-    tips: 'First: Past-paper studio → CS5489 words you will need (all cards). Then open the clear written block Part (b.1) only and copy the table.',
+    tips: 'First: open the CS5489 words lesson (m-primer) on this schedule and finish the focus desk. Then, only for writing practice, open Past-paper studio Part (b.1) and copy the table once.',
   },
   {
     id: 'd09',
@@ -64,7 +64,7 @@ export const schedule = [
     lessonIds: ['n-primer', 'n-overview', 'n-packet-switch'],
     checkpointIds: ['q-n-packet'],
     dailyQuizId: 'daily-d08',
-    tips: 'Keep CS5222 marks moving. Full exam-book working for mux today.',
+    tips: 'First: finish the CS5222 words lesson (n-primer) focus desk on this schedule. Then do overview + mux. Studio is for exam-book calculation scaffolds, not vocabulary.',
   },
   {
     id: 'd13',

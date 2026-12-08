@@ -81,9 +81,24 @@ export const lessonVisuals = {
     interactives: [],
   },
   'n-primer': {
-    diagrams: ['layers', 'delayPipe', 'circuitPacket'],
+    diagrams: [
+      'layers',
+      'circuitPacket',
+      'delayFourParts',
+      'delayTimeline',
+      'storeForward',
+      'mux',
+      'tcpHandshake',
+      'renoFlow',
+      'dijkstraStep',
+      'subnetBits',
+      'natFlow',
+      'slottedAloha',
+      'gbnVsSr',
+    ],
     charts: [
       { name: 'delayStack', caption: 'Meet the four delay names with example ms' },
+      { name: 'cwndPlot', caption: 'Illustrative Reno cwnd path' },
     ],
     interactives: [],
   },
@@ -293,7 +308,7 @@ export const lessonVisuals = {
     interactives: [],
   },
   'm-primer': {
-    diagrams: ['mlp', 'cnnStack'],
+    diagrams: ['imageToClassFlow', 'cnnStack', 'reluBeforeAfter', 'maxpoolWindow', 'mlp'],
     charts: [
       { name: 'softmaxBars', caption: 'After softmax, three shares that add to about 1. Pick the tallest bar.' },
       { name: 'featureMapSize', caption: 'As the recipe goes deeper, the grid usually gets smaller while feature types grow.' },

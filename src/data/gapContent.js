@@ -8,15 +8,16 @@ export const gapLessons = {
     id: 'n-primer',
     course: 'cs5222',
     title: 'CS5222 words you will need (absolute beginner)',
-    minutes: 40,
+    minutes: 45,
+    layout: 'focus',
     concepts: [
       {
-        heading: 'Start here before any calculation',
-        body: 'Open Past-paper studio and complete the CS5222 primer cards from top to bottom. Learn everyday meanings first: packet, bandwidth, the four delays, RTT, store-and-forward, circuit vs packet, cwnd, subnet prefix, NAT, Dijkstra vs distance vector, ALOHA, and GBN vs SR.',
+        heading: 'Stay on this page',
+        body: 'This lesson is a self-contained focus desk. The left side has delay, packet, TCP, and routing visuals plus short teaching chunks. The right rail has every exam word in plain language. You do not need Past-paper studio for vocabulary.',
       },
       {
         heading: 'What success looks like today',
-        body: 'You can explain each idea in your own words, write the matching exam word, and redo the tiny numeric example with the book closed.',
+        body: 'You can explain packet, the four delays, store-and-forward, RTT, cwnd, subnet usable hosts, NAT, Dijkstra vs distance vector, ALOHA, and GBN vs SR in your own words, and redo the tiny numeric table with the book closed.',
       },
     ],
     formulas: [
@@ -26,7 +27,7 @@ export const gapLessons = {
       'Multi-packet multi-link: T ≈ (N + P − 1)·(L/R)',
     ],
     worked: {
-      title: 'Tiny checklist from the primer',
+      title: 'Tiny checklist from this desk',
       steps: [
         'Write L/R for a 8,000-bit packet on 2 Mbps → 4 ms.',
         'Write usable hosts for /26 → 62.',
@@ -39,11 +40,12 @@ export const gapLessons = {
     id: 'm-primer',
     course: 'cs5489',
     title: 'CS5489 words you will need (absolute beginner)',
-    minutes: 45,
+    minutes: 50,
+    layout: 'focus',
     concepts: [
       {
-        heading: 'Start here before any CNN table',
-        body: 'Open Past-paper studio and complete the primer cards from top to bottom. Do not memorise jargon first. Learn the everyday meaning, then the exam word. Softmax, ReLU, MaxPool, flatten, dense layers, logits, cross-entropy, and argmax are all explained there with tiny number examples.',
+        heading: 'Stay on this page',
+        body: 'This lesson is a self-contained focus desk. The left side has the photo-to-class pipeline, architecture table, and tiny ReLU/MaxPool/softmax examples. The right rail has every exam word in plain language. You do not need Past-paper studio for vocabulary.',
       },
       {
         heading: 'What success looks like today',
@@ -56,7 +58,7 @@ export const gapLessons = {
       'Predicted class = class with largest softmax probability',
     ],
     worked: {
-      title: 'Tiny softmax check (from the primer)',
+      title: 'Tiny softmax check (on this desk)',
       steps: [
         'Raw scores 2.0, 1.0, 0.1 → after softmax about 0.66, 0.24, 0.10.',
         'They add to 1.',
@@ -282,7 +284,7 @@ export const gapLessons = {
     concepts: [
       {
         heading: 'Before this pattern lesson',
-        body: 'Complete CS5489 words you will need in Past-paper studio. Then copy the clear (b.1)–(b.4) block. This lesson is a short checklist, not a first vocabulary class.',
+        body: 'Finish the CS5489 words lesson (m-primer) on the schedule first. Then copy the clear (b.1)–(b.4) block in Past-paper studio. This lesson is a short checklist, not a first vocabulary class.',
       },
       {
         heading: 'What every 往年QE part (b) shares',

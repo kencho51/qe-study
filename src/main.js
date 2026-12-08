@@ -83,7 +83,7 @@ function beginnerHowCard() {
       <li>Copy the black <strong>Write this in the answer book</strong> block onto paper once, slowly.</li>
       <li>Cover the numbers, change them, and redo the same scaffold from memory.</li>
       <li>Take the daily MC quiz. After each check, read the full working, not only the letter.</li>
-      <li>In <strong>Past-paper studio</strong>, finish <strong>CS5489 words you will need</strong> before ML scaffolds, and <strong>CS5222 words you will need</strong> before network calculation scaffolds. Then write a full answer under 25–40 minutes with books closed.</li>
+      <li>Finish the schedule lessons <strong>CS5489 words</strong> (m-primer) and <strong>CS5222 words</strong> (n-primer) first. Use <strong>Past-paper studio</strong> for answer-book scaffolds and timed writes, not for vocabulary hopping.</li>
     </ol>
     <p><strong>Study priority (keeps both sections):</strong> Front-load CS5489 part (b) until you can write the clear studio block closed-book. Keep CS5222 calculation days in the schedule every few days. The pass mark is 54.5/100 and each question is 50 marks, so one strong section alone cannot pass.</p>
   </section>`;
@@ -193,7 +193,7 @@ function navigate(next) {
   render();
 }
 
-function shell(content) {
+function shell(content, { wide = false } = {}) {
   const stats = overallStats();
   return `
   <div class="app">
@@ -221,7 +221,7 @@ function shell(content) {
         <button type="button" data-logout class="side-logout">Log out</button>
       </div>
     </aside>
-    <main class="main">${content}</main>
+    <main class="main ${wide ? 'main--focus' : ''}">${content}</main>
   </div>`;
 }
 
@@ -428,9 +428,274 @@ function renderVisuals(les) {
   return `<h3>Visuals</h3>${parts.join('')}`;
 }
 
+
+function renderTermRail(primer, formulas, miniCheckHtml) {
+  const cards = primer.cards
+    .map(
+      (c) => `<details class="term-card">
+      <summary>${c.title}<span class="exam-word">${escapeHtml(c.examWord)}</span></summary>
+      <p class="plain">${c.plain}</p>
+      <div class="tiny-ex">${escapeHtml(c.example)}</div>
+    </details>`
+    )
+    .join('');
+  const chips = (formulas || [])
+    .map((f) => `<span class="formula-chip">${escapeHtml(f)}</span>`)
+    .join('');
+  return `<aside class="term-rail">
+    <h3>Words on this page</h3>
+    <p class="rail-blurb">Tap a word while you scroll. Everyday meaning first, exam word second. Stay on this lesson.</p>
+    <div class="formula-chip-row">${chips}</div>
+    ${miniCheckHtml || ''}
+    ${cards}
+  </aside>`;
+}
+
+function renderFocusTopbar(les) {
+  const done = !!state.completedLessons[les.id];
+  return `<div class="topbar">
+      <div>
+        <h1>${les.title}</h1>
+        <p>About ${les.minutes} minutes · one focused desk: visuals first, words on the right, no hopping</p>
+      </div>
+      <div class="row">
+        ${courseChip(les.course)}
+        <button class="btn" data-nav="today">Back to day</button>
+        <button class="btn primary" data-complete-lesson="${les.id}">${done ? 'Completed ✓' : 'Mark lesson complete'}</button>
+      </div>
+    </div>`;
+}
+
+function renderCs5489FocusDesk(les) {
+  const day = schedule.find((d) => d.lessonIds.includes(les.id));
+  const primer = cs5489Primer;
+  const mini = `<div class="mini-check"><strong>Softmax mini-check:</strong> raw scores 2.0, 1.0, 0.1 become about 0.66, 0.24, 0.10. They add to 1. Predicted class = the first one (tallest share).</div>`;
+  const main = `
+    <div class="focus-intro">
+      <h2>Stay on this page today</h2>
+      <p>You do not need Past-paper studio for vocabulary. Everything below teaches the CS5489 picture-recipe words with flowcharts, tables, and tiny numbers. Studio is only for timed answer-book writing later.</p>
+    </div>
+
+    <h3>1. The whole pipeline (picture → class)</h3>
+    <p class="muted">Read the boxes left to right. The right rail has the matching exam words.</p>
+    ${renderDiagram('imageToClassFlow')}
+    ${renderDiagram('cnnStack')}
+
+    <h3>2. Architecture table you can copy into an answer book</h3>
+    <p>Fresh practice story (not a past paper): a recycling-belt camera. Each photo is 128×128 colour dots. Choose one label: metal can, plastic bottle, or neither.</p>
+    <div class="focus-table-wrap">
+      <table class="focus-table">
+        <thead>
+          <tr><th>Stage</th><th>Settings (plain)</th><th>Output size</th><th>Why (short)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Input</td><td>RGB photo</td><td>128×128×3</td><td>Raw colour numbers</td></tr>
+          <tr><td>Conv1 + ReLU</td><td>3×3 filters, 32 types, stride 1, pad 1</td><td>128×128×32</td><td>Find edges/colour; pad keeps size</td></tr>
+          <tr><td>MaxPool1</td><td>2×2, stride 2</td><td>64×64×32</td><td>Keep strongest local values; shrink</td></tr>
+          <tr><td>Conv2 + ReLU</td><td>3×3, 64 types, pad 1</td><td>64×64×64</td><td>Richer local patterns</td></tr>
+          <tr><td>MaxPool2</td><td>2×2, stride 2</td><td>32×32×64</td><td>Shrink again</td></tr>
+          <tr><td>Conv3 + ReLU</td><td>3×3, 128 types, pad 1</td><td>32×32×128</td><td>Object parts</td></tr>
+          <tr><td>MaxPool3</td><td>2×2, stride 2</td><td>16×16×128</td><td>Final shrink</td></tr>
+          <tr><td>Flatten</td><td>list all values</td><td>32768</td><td>16×16×128 = 32768</td></tr>
+          <tr><td>Dense + ReLU</td><td>256 units</td><td>256</td><td>Mix features</td></tr>
+          <tr><td>Output + Softmax</td><td>3 units</td><td>3 shares</td><td>Shares that add to 1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3. Tiny number examples (tables)</h3>
+    ${renderDiagram('reluBeforeAfter')}
+    <div class="focus-table-wrap">
+      <table class="focus-table">
+        <thead><tr><th>Before ReLU</th><th>After ReLU</th></tr></thead>
+        <tbody>
+          <tr><td>-2.5</td><td>0</td></tr>
+          <tr><td>0.0</td><td>0.0</td></tr>
+          <tr><td>3.1</td><td>3.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    ${renderDiagram('maxpoolWindow')}
+    <div class="focus-table-wrap">
+      <table class="focus-table">
+        <thead><tr><th>2×2 window</th><th>MaxPool output</th></tr></thead>
+        <tbody>
+          <tr><td>1, 6 / 3, 2</td><td>6 (the largest)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chart-wrap"><canvas data-chart="softmaxBars" height="220"></canvas><p class="caption">Softmax turns raw class scores into three shares that add to about 1. Pick the tallest bar.</p></div>
+    <div class="focus-table-wrap">
+      <table class="focus-table">
+        <thead><tr><th>Class</th><th>Raw score (logit)</th><th>After softmax (share)</th></tr></thead>
+        <tbody>
+          <tr><td>metal</td><td>2.0</td><td>≈ 0.66</td></tr>
+          <tr><td>plastic</td><td>1.0</td><td>≈ 0.24</td></tr>
+          <tr><td>neither</td><td>0.1</td><td>≈ 0.10</td></tr>
+          <tr><td colspan="2"><strong>Check</strong></td><td><strong>adds to 1 → predict metal</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chart-wrap"><canvas data-chart="featureMapSize" height="220"></canvas><p class="caption">As the recipe goes deeper, the grid usually gets smaller while feature types grow.</p></div>
+    ${renderDiagram('mlp')}
+
+    <h3>4. Teaching steps (short chunks)</h3>
+    <div class="concept"><h4>A. What the machine is asked to do</h4><p>You are given a photo. You must choose one label from a short list. That choice task is called <strong>classification</strong>. Each possible label is a <strong>class</strong>. Check the right rail card “classification / class.”</p></div>
+    <div class="concept"><h4>B. What a computer sees</h4><p>A colour photo is a grid of dots. Each dot has three brightness numbers (red, green, blue). Bigger number means brighter. Exam words: image as an array / RGB channels.</p></div>
+    <div class="concept"><h4>C. Picture-friendly recipe (CNN)</h4><p>A <strong>CNN</strong> scans small neighbourhoods of dots with a <strong>filter</strong> (also called a kernel). The grid of answers is a <strong>feature map</strong>. <strong>Padding</strong> adds a zero border. <strong>Stride</strong> is how far the filter jumps.</p></div>
+    <div class="concept"><h4>D. ReLU and MaxPool</h4><p><strong>ReLU</strong>: negatives become 0, positives stay. <strong>MaxPool</strong>: in a small window, keep only the largest number so the grid shrinks.</p></div>
+    <div class="concept"><h4>E. Flatten → dense → logits → softmax → pick</h4><p><strong>Flatten</strong> turns the last grids into one long list. A <strong>dense</strong> (fully connected) stage mixes the list into raw class scores called <strong>logits</strong>. <strong>Softmax</strong> turns those into shares that add to 1. The predicted class is the largest share (short name: <strong>argmax</strong>).</p></div>
+    <div class="concept"><h4>F. Training penalty and later twists</h4><p><strong>Cross-entropy</strong> is a penalty that is large when the model is confident about the wrong class. <strong>Overfitting</strong> means memorising training photos. <strong>Augmentation</strong> makes safe extra training views. Later exam twists (sliding window, small GPU, many IDs, multi-task) are on the last rail card.</p></div>
+
+    <div class="worked">
+      <h3>Size formula (one side of the grid)</h3>
+      <ol>
+        <li>out = floor((in + 2p − k) / s) + 1</li>
+        <li>Example Conv1: in=128, p=1, k=3, s=1 → floor((128+2−3)/1)+1 = 128</li>
+        <li>Flatten length = height × width × channels = 16×16×128 = 32768</li>
+      </ol>
+    </div>
+
+    <div class="focus-cta">
+      <h3 style="margin-top:0">Next (optional, still focused)</h3>
+      <p>When these words feel clear, open Past-paper studio only for the clear written block Part (b.1) and copy the table once. Vocabulary stays on this page.</p>
+      <div class="row">
+        <button class="btn primary" data-nav="studio">Open studio for (b.1) write</button>
+        <button class="btn" data-open-lesson="m-nn">Continue to neural-net review</button>
+      </div>
+    </div>
+  `;
+
+  return `
+    ${renderFocusTopbar(les)}
+    <div class="lesson-focus">
+      <section class="card lesson-focus__main">${main}</section>
+      ${renderTermRail(primer, les.formulas, mini)}
+    </div>
+    ${
+      day?.dailyQuizId
+        ? `<section class="card daily-quiz-banner" style="margin-top:16px">
+            <div class="step-label">After this lesson</div>
+            <h2>Finish the day with the daily MC quiz</h2>
+            <div class="row">
+              <button class="btn primary" data-open-quiz="${day.dailyQuizId}">Open end-of-day quiz</button>
+              ${quizChip(day.dailyQuizId)}
+            </div>
+          </section>`
+        : ''
+    }`;
+}
+
+function renderCs5222FocusDesk(les) {
+  const day = schedule.find((d) => d.lessonIds.includes(les.id));
+  const primer = cs5222Primer;
+  const mini = `<div class="mini-check"><strong>Units mini-check:</strong> write bits and seconds before multiplying. 1 byte = 8 bits. 1 Mbps = 10^6 bits/s. Cable speed in many exam problems is 2×10^8 m/s.</div>`;
+  const main = `
+    <div class="focus-intro">
+      <h2>Stay on this page today</h2>
+      <p>You do not need Past-paper studio for vocabulary. This desk teaches the CS5222 words with delay, packet, TCP, and routing visuals. Studio is for calculation scaffolds and timed drills later.</p>
+    </div>
+
+    <h3>1. Big picture: packets on a path</h3>
+    ${renderDiagram('layers')}
+    ${renderDiagram('circuitPacket')}
+    ${renderDiagram('delayFourParts')}
+    ${renderDiagram('delayTimeline')}
+    ${renderDiagram('storeForward')}
+    ${renderDiagram('mux')}
+
+    <h3>2. Delay components table (copy into an answer book)</h3>
+    <div class="focus-table-wrap">
+      <table class="focus-table">
+        <thead>
+          <tr><th>Name</th><th>Everyday meaning</th><th>Formula / note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Processing</td><td>Look at the header</td><td>Often a small given number</td></tr>
+          <tr><td>Queuing</td><td>Wait behind other packets</td><td>Grows when the link is busy</td></tr>
+          <tr><td>Transmission</td><td>Time to push bits onto the wire</td><td>L / R</td></tr>
+          <tr><td>Propagation</td><td>Travel time across distance</td><td>d / s</td></tr>
+          <tr><td>Nodal delay</td><td>Sum on one hop</td><td>proc + queue + trans + prop</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chart-wrap"><canvas data-chart="delayStack" height="220"></canvas><p class="caption">Example stack of the four delay pieces in milliseconds.</p></div>
+
+    <h3>3. Tiny worked numeric example</h3>
+    <div class="focus-table-wrap">
+      <table class="focus-table">
+        <thead><tr><th>Given</th><th>Working</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>L = 8,000 bits, R = 2 Mbps</td><td>L/R = 8000 / 2×10^6</td><td>0.004 s = 4 ms transmission</td></tr>
+          <tr><td>d = 400 km, s = 2×10^8 m/s</td><td>d/s = 4×10^5 / 2×10^8</td><td>0.002 s = 2 ms propagation</td></tr>
+          <tr><td>proc = 1 ms, queue = 5 ms</td><td>1 + 5 + 4 + 2</td><td>12 ms nodal delay</td></tr>
+          <tr><td>/26 subnet</td><td>host bits = 6 → 2^6 − 2</td><td>62 usable hosts</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4. TCP, routing, subnet, MAC visuals</h3>
+    ${renderDiagram('tcpHandshake')}
+    ${renderDiagram('renoFlow')}
+    <div class="chart-wrap"><canvas data-chart="cwndPlot" height="220"></canvas><p class="caption">Illustrative Reno congestion window: slow start grows fast, then congestion avoidance, then a cut after loss.</p></div>
+    ${renderDiagram('dijkstraStep')}
+    ${renderDiagram('subnetBits')}
+    ${renderDiagram('natFlow')}
+    ${renderDiagram('slottedAloha')}
+    ${renderDiagram('gbnVsSr')}
+
+    <h3>5. Teaching steps (short chunks)</h3>
+    <div class="concept"><h4>A. Packet and bandwidth</h4><p>A <strong>packet</strong> is a labelled chunk of data. <strong>Bandwidth</strong> (link rate R) is how many bits the wire can push per second. Push time for L bits is L/R. Check the right rail.</p></div>
+    <div class="concept"><h4>B. Store-and-forward and sharing</h4><p><strong>Store-and-forward</strong>: a router usually receives the whole packet before sending it onward. <strong>Circuit switching</strong> reserves a private slice. <strong>Packet switching</strong> shares the link when users are bursty.</p></div>
+    <div class="concept"><h4>C. RTT, UDP, TCP, cwnd</h4><p><strong>RTT</strong> is go-and-return time. <strong>UDP</strong> is lightweight with no delivery promise. <strong>TCP</strong> uses ACKs and retransmissions. <strong>cwnd</strong> limits how many unacknowledged bytes can be in flight.</p></div>
+    <div class="concept"><h4>D. IP, longest prefix, NAT</h4><p>A prefix like /26 keeps the first 26 bits as the network. Usable hosts = 2^(host bits) − 2. Routers use <strong>longest prefix match</strong>. <strong>NAT</strong> lets many private devices share one public IP.</p></div>
+    <div class="concept"><h4>E. Dijkstra vs distance vector; ALOHA; GBN vs SR</h4><p><strong>Link-state / Dijkstra</strong> learns the map then computes shortest paths. <strong>Distance vector</strong> shares best costs with neighbours. <strong>Slotted ALOHA</strong> efficiency peaks near 1/e. <strong>GBN</strong> resends a lost packet and everything after it; <strong>SR</strong> resends only the missing ones.</p></div>
+
+    <div class="worked">
+      <h3>Formulas to keep on one card</h3>
+      <ol>
+        <li>d_trans = L/R</li>
+        <li>d_prop = d/s</li>
+        <li>Usable hosts = 2^(host bits) − 2</li>
+        <li>Multi-packet multi-link (ignore prop): T ≈ (N + P − 1)·(L/R)</li>
+      </ol>
+    </div>
+
+    <div class="focus-cta">
+      <h3 style="margin-top:0">Next (optional)</h3>
+      <p>When these words feel clear, continue to the overview and mux lessons on the schedule. Open Past-paper studio only when you want an exam-book calculation scaffold.</p>
+      <div class="row">
+        <button class="btn primary" data-open-lesson="n-overview">Continue to network overview</button>
+        <button class="btn" data-nav="studio">Studio calculation scaffolds</button>
+      </div>
+    </div>
+  `;
+
+  return `
+    ${renderFocusTopbar(les)}
+    <div class="lesson-focus">
+      <section class="card lesson-focus__main">${main}</section>
+      ${renderTermRail(primer, les.formulas, mini)}
+    </div>
+    ${
+      day?.dailyQuizId
+        ? `<section class="card daily-quiz-banner" style="margin-top:16px">
+            <div class="step-label">After this lesson</div>
+            <h2>Finish the day with the daily MC quiz</h2>
+            <div class="row">
+              <button class="btn primary" data-open-quiz="${day.dailyQuizId}">Open end-of-day quiz</button>
+              ${quizChip(day.dailyQuizId)}
+            </div>
+          </section>`
+        : ''
+    }`;
+}
+
 function renderLesson(id) {
   const les = lessons[id];
   if (!les) return `<p>Lesson not found.</p>`;
+  if (id === 'm-primer') return renderCs5489FocusDesk(les);
+  if (id === 'n-primer') return renderCs5222FocusDesk(les);
   const done = !!state.completedLessons[id];
   const day = schedule.find((d) => d.lessonIds.includes(id));
   return `
@@ -660,8 +925,9 @@ function renderDayJump(dayId) {
 function renderCs5489Primer() {
   const p = cs5489Primer;
   return `<section class="card beginner-how" style="margin-bottom:16px">
-    <div class="step-label">Do this before any answer scaffold</div>
+    <div class="step-label">Optional review (same words as Day 1 lesson)</div>
     <h2>${p.title}</h2>
+    <p><strong>Stay focused:</strong> the schedule lesson <em>CS5489 words you will need</em> already has these cards, a pipeline flowchart, and the architecture table. Use this studio copy only if you opened studio first. For vocabulary, you do not need to hop back and forth.</p>
     <p>${p.blurb}</p>
     ${p.cards
       .map(
@@ -682,8 +948,9 @@ function renderCs5489Primer() {
 function renderCs5222Primer() {
   const p = cs5222Primer;
   return `<section class="card beginner-how" style="margin-bottom:16px">
-    <div class="step-label">CS5222 · do this before calculation scaffolds</div>
+    <div class="step-label">Optional review (same words as CS5222 primer lesson)</div>
     <h2>${p.title}</h2>
+    <p><strong>Stay focused:</strong> the schedule lesson <em>CS5222 words you will need</em> already has these cards plus delay and packet visuals. Use this studio copy only if you opened studio first. Vocabulary does not require a hop.</p>
     <p>${p.blurb}</p>
     ${p.cards
       .map(
@@ -704,7 +971,7 @@ function renderCs5489ClearBlock() {
   const b = cs5489ClearBlock;
   return `${renderCs5489Primer()}
   <section class="card daily-quiz-banner" style="margin-bottom:16px">
-    <div class="step-label">Only after the primer</div>
+    <div class="step-label">Written answer scaffolds (after vocabulary)</div>
     <h2>${b.title}</h2>
     <p>${b.blurb}</p>
     <p><strong>Scenario:</strong> ${b.scenario}</p>
@@ -1121,7 +1388,9 @@ function render() {
     bindLogin();
     return;
   }
-  app.innerHTML = shell(bodyForRoute());
+  const wide =
+    route.name === 'lesson' && (route.lessonId === 'm-primer' || route.lessonId === 'n-primer');
+  app.innerHTML = shell(bodyForRoute(), { wide });
   bind();
 }
 

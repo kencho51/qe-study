@@ -30,6 +30,10 @@ export function renderDiagram(name) {
     gbnVsSr: gbnVsSrSvg,
     dnsIterative: dnsSvg,
     circuitPacket: circuitPacketSvg,
+    imageToClassFlow: imageToClassFlowSvg,
+    reluBeforeAfter: reluBeforeAfterSvg,
+    maxpoolWindow: maxpoolWindowSvg,
+    delayFourParts: delayFourPartsSvg,
   };
   const fn = map[name];
   if (!fn) return `<div class="diagram-card muted">Unknown diagram: ${name}</div>`;
@@ -426,3 +430,58 @@ function circuitPacketSvg() {
 }
 
 
+function imageToClassFlowSvg() {
+  return wrap('Photo numbers → class guess (follow left to right)', `${defs()}
+    ${box(10, 70, 70, 55, 'Photo\\nRGB grid', '#e8eef7')}
+    ${arrow(85, 97, 98, 97)}
+    ${box(100, 55, 78, 85, 'Conv filter\\n+ ReLU', '#cfe3fb')}
+    ${arrow(183, 97, 196, 97)}
+    ${box(198, 70, 62, 55, 'MaxPool\\nshrink', '#b1cef0')}
+    ${arrow(265, 97, 278, 97)}
+    ${box(280, 70, 58, 55, 'Flatten\\nto list', '#ffe8cc')}
+    ${arrow(343, 97, 356, 97)}
+    ${box(358, 55, 70, 85, 'Dense\\nscores', '#f5e6c8')}
+    ${arrow(433, 97, 446, 97)}
+    ${box(448, 55, 78, 85, 'Softmax\\nshares', '#d9f5e5')}
+    ${arrow(531, 97, 544, 97)}
+    ${box(546, 70, 84, 55, 'Pick largest\\n= class', '#c8f0d8')}
+    <text x="320" y="175" text-anchor="middle" font-size="12" fill="#5a6a7a">Everyday story: scan patches → keep strong signals → mix into 3 scores → turn into shares → choose the tallest share</text>
+    <text x="320" y="198" text-anchor="middle" font-size="12" fill="#5a6a7a">Exam words: convolution, ReLU, MaxPool, flatten, dense/logits, softmax, predicted class (argmax)</text>`, 220);
+}
+
+function reluBeforeAfterSvg() {
+  return wrap('ReLU: negatives become 0, positives stay', `${defs()}
+    <text x="120" y="36" text-anchor="middle" font-size="13" fill="#1b2b40">Before ReLU</text>
+    <text x="420" y="36" text-anchor="middle" font-size="13" fill="#1b2b40">After ReLU</text>
+    ${box(40, 50, 160, 40, '-2.5   0.0   3.1', '#ffd0d0')}
+    ${arrow(220, 70, 280, 70)}
+    ${box(300, 50, 160, 40, '0.0   0.0   3.1', '#d9f5e5')}
+    <text x="320" y="130" text-anchor="middle" font-size="12" fill="#5a6a7a">Rule you can say out loud: if number &lt; 0 → write 0; if number ≥ 0 → keep it</text>
+    <text x="320" y="155" text-anchor="middle" font-size="12" fill="#5a6a7a">Exam word: ReLU activation (Rectified Linear Unit)</text>`, 180);
+}
+
+function maxpoolWindowSvg() {
+  return wrap('MaxPool 2×2: keep only the largest number', `${defs()}
+    <text x="150" y="34" text-anchor="middle" font-size="13" fill="#1b2b40">One 2×2 window</text>
+    <rect x="90" y="50" width="50" height="40" fill="#cfe3fb" stroke="#2c4a6e"/><text x="115" y="75" text-anchor="middle" font-size="14">1</text>
+    <rect x="140" y="50" width="50" height="40" fill="#9ec5ef" stroke="#2c4a6e"/><text x="165" y="75" text-anchor="middle" font-size="14">6</text>
+    <rect x="90" y="90" width="50" height="40" fill="#cfe3fb" stroke="#2c4a6e"/><text x="115" y="115" text-anchor="middle" font-size="14">3</text>
+    <rect x="140" y="90" width="50" height="40" fill="#cfe3fb" stroke="#2c4a6e"/><text x="165" y="115" text-anchor="middle" font-size="14">2</text>
+    ${arrow(210, 95, 280, 95)}
+    ${box(290, 70, 120, 50, 'Output = 6', '#d9f5e5')}
+    <text x="320" y="160" text-anchor="middle" font-size="12" fill="#5a6a7a">If the whole map is 4×4 and windows do not overlap, you get a 2×2 result</text>
+    <text x="320" y="185" text-anchor="middle" font-size="12" fill="#5a6a7a">Exam word: MaxPool / max pooling (often 2×2, stride 2)</text>`, 210);
+}
+
+function delayFourPartsSvg() {
+  return wrap('Four delay pieces on one hop (add them)', `${defs()}
+    ${box(20, 60, 130, 70, 'Processing\\nlook at header', '#e8eef7')}
+    ${arrow(155, 95, 175, 95)}
+    ${box(180, 60, 120, 70, 'Queuing\\nwait in line', '#ffe8cc')}
+    ${arrow(305, 95, 325, 95)}
+    ${box(330, 60, 130, 70, 'Transmission\\nL / R', '#cfe3fb')}
+    ${arrow(465, 95, 485, 95)}
+    ${box(490, 60, 130, 70, 'Propagation\\nd / s', '#d9f5e5')}
+    <text x="320" y="170" text-anchor="middle" font-size="12" fill="#5a6a7a">Nodal delay ≈ processing + queuing + transmission + propagation</text>
+    <text x="320" y="195" text-anchor="middle" font-size="12" fill="#5a6a7a">Transmission = push time onto the wire. Propagation = travel time across distance.</text>`, 220);
+}

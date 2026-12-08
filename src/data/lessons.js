@@ -7,6 +7,10 @@ export const lessons = {
     minutes: 50,
     concepts: [
       {
+        heading: 'Prerequisite',
+        body: 'Finish the CS5222 words lesson (n-primer) on the schedule first if packet, delay, or store-and-forward still feel fuzzy. That focus desk has the glossary rail and visuals.',
+      },
+      {
         heading: 'What a network is doing (plain words)',
         body: 'Hosts at the edge run your apps (browser, Zoom). The core is a mesh of packet switches (routers). Data is cut into packets: each packet has a header (address labels) and a payload (the useful bits). Access networks connect your device to the first router.',
       },
@@ -502,7 +506,7 @@ export const lessons = {
     concepts: [
       {
         heading: 'Prerequisite',
-        body: 'Finish Past-paper studio → CS5489 words you will need first. That primer explains class, image numbers, dense layers, logits, softmax, and cross-entropy with tiny examples. This lesson only reviews them in exam order.',
+        body: 'Finish the CS5489 words lesson (m-primer) on the schedule first. That focus desk explains class, image numbers, dense layers, logits, softmax, and cross-entropy with visuals. This lesson only reviews them in exam order.',
       },
       {
         heading: 'Dense / fully connected stage (sometimes called MLP)',
@@ -538,7 +542,7 @@ export const lessons = {
     concepts: [
       {
         heading: 'Prerequisite',
-        body: 'If filter, ReLU, MaxPool, flatten, or softmax still feel fuzzy, reopen the primer cards before this lesson. Do not memorise a table of words you cannot explain.',
+        body: 'If filter, ReLU, MaxPool, flatten, or softmax still feel fuzzy, reopen the CS5489 words lesson (m-primer) before this lesson. Do not memorise a table of words you cannot explain.',
       },
       {
         heading: 'What markers usually want',

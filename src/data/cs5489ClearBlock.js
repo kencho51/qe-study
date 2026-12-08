@@ -7,11 +7,11 @@ export const cs5489ClearBlock = {
   id: 'cs5489-full-block',
   title: 'CS5489 part (b): clear full written block',
   blurb:
-    'Read the “words you will need” primer first. Then open one part below at a time. Each part teaches in plain words, then gives a copyable answer-book script with everyday glosses.',
+    'Prefer the CS5489 words lesson (m-primer) on the schedule for vocabulary. Then open one written part below at a time. Each part teaches in plain words, then gives a copyable answer-book script with everyday glosses.',
   scenario:
     'Fresh practice story (not a past paper): a recycling-belt camera. Each photo is 128×128 colour dots. Choose one label: metal can, plastic bottle, or neither. About 300 labelled training photos.',
   howToUse: [
-    'Finish the primer cards (softmax, ReLU, MaxPool, and friends) before this block.',
+    'Finish the CS5489 words lesson (m-primer) on the schedule before this block (softmax, ReLU, MaxPool, and friends).',
     'Open (b.1). Read the plain teaching. Then copy only the black answer-book text.',
     'Do the same for (b.2), (b.3), and one (b.4) option.',
     'Next day: change the object name and sizes, rewrite from memory.',
