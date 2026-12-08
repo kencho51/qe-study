@@ -22,6 +22,14 @@ export function renderDiagram(name) {
     delayPipe: delaySvg,
     backprop: backpropSvg,
     examPick: examSvg,
+    storeForward: storeForwardSvg,
+    delayTimeline: delayTimelineSvg,
+    dijkstraStep: dijkstraSvg,
+    subnetBits: subnetBitsSvg,
+    slottedAloha: slottedAlohaSvg,
+    gbnVsSr: gbnVsSrSvg,
+    dnsIterative: dnsSvg,
+    circuitPacket: circuitPacketSvg,
   };
   const fn = map[name];
   if (!fn) return `<div class="diagram-card muted">Unknown diagram: ${name}</div>`;
@@ -167,13 +175,16 @@ function forwardSvg() {
 }
 
 function natSvg() {
-  return wrap('NAT translation idea', `${defs()}
-    ${box(30, 70, 140, 50, 'Private host\\n10.0.0.5:4000', '#e8eef7')}
-    ${arrow(180, 95, 230, 95)}
-    ${box(230, 60, 180, 70, 'NAT table\\nrewrite src', '#ffe8cc')}
-    ${arrow(420, 95, 470, 95)}
-    ${box(470, 70, 140, 50, 'Public\\nIP:port', '#d9f5e5')}
-    <text x="320" y="180" text-anchor="middle" font-size="12" fill="#5a6a7a">Return packets match the table and map back</text>`);
+  return wrap('NAT translation flow (out then back)', `${defs()}
+    ${box(20, 30, 150, 44, 'Host 10.0.0.7:4500', '#e8eef7')}
+    ${arrow(175, 52, 220, 52)}
+    ${box(220, 20, 200, 64, 'NAT: src→198.51.100.9:61000\nstore table row', '#ffe8cc')}
+    ${arrow(425, 52, 470, 52)}
+    ${box(470, 30, 150, 44, 'Server 93.1.1.1:80', '#d9f5e5')}
+    ${arrow(545, 90, 545, 120)}
+    ${arrow(545, 130, 320, 150)}
+    ${box(200, 140, 240, 50, 'Reply: dest 198.51.100.9:61000\n→ map back to 10.0.0.7:4500', '#cfe3fb')}
+    <text x="320" y="220" text-anchor="middle" font-size="12" fill="#5a6a7a">Outbound rewrites source; inbound uses the table to restore the private dest</text>`, 240);
 }
 
 function wifiSvg() {
@@ -294,3 +305,124 @@ function examSvg() {
     ${box(480, 60, 140, 70, 'MNC 5489\\n~55 min', '#d9f5e5')}
     <text x="320" y="180" text-anchor="middle" font-size="12" fill="#5a6a7a">Pass line 54.5/100 · closed book · LT-5 14:00</text>`);
 }
+
+function storeForwardSvg() {
+  return wrap('Store-and-forward: 3 packets across 2 links (pipelining)', `${defs()}
+    <text x="40" y="28" font-size="12" fill="#1b2b40">Host A</text>
+    <text x="300" y="28" font-size="12" fill="#1b2b40">Switch</text>
+    <text x="540" y="28" font-size="12" fill="#1b2b40">Host B</text>
+    <line x1="70" y1="40" x2="70" y2="210" stroke="#bbb"/>
+    <line x1="320" y1="40" x2="320" y2="210" stroke="#bbb"/>
+    <line x1="560" y1="40" x2="560" y2="210" stroke="#bbb"/>
+    <rect x="80" y="50" width="220" height="18" fill="#4a90d9" opacity="0.85"/><text x="190" y="63" text-anchor="middle" font-size="11" fill="#fff">P1 on link1</text>
+    <rect x="80" y="78" width="220" height="18" fill="#5cb85c" opacity="0.85"/><text x="190" y="91" text-anchor="middle" font-size="11" fill="#fff">P2 on link1</text>
+    <rect x="80" y="106" width="220" height="18" fill="#f0ad4e" opacity="0.9"/><text x="190" y="119" text-anchor="middle" font-size="11" fill="#1b2b40">P3 on link1</text>
+    <rect x="330" y="78" width="210" height="18" fill="#4a90d9" opacity="0.85"/><text x="435" y="91" text-anchor="middle" font-size="11" fill="#fff">P1 on link2</text>
+    <rect x="330" y="106" width="210" height="18" fill="#5cb85c" opacity="0.85"/><text x="435" y="119" text-anchor="middle" font-size="11" fill="#fff">P2 on link2</text>
+    <rect x="330" y="134" width="210" height="18" fill="#f0ad4e" opacity="0.9"/><text x="435" y="147" text-anchor="middle" font-size="11" fill="#1b2b40">P3 on link2</text>
+    <text x="320" y="190" text-anchor="middle" font-size="12" fill="#5a6a7a">Last bit of last packet arrives after (N + P − 1)·(L/R)</text>
+    <text x="320" y="210" text-anchor="middle" font-size="12" fill="#5a6a7a">Here N=2 links, P=3 packets → 4·(L/R)</text>`, 230);
+}
+
+function delayTimelineSvg() {
+  return wrap('End-to-end delay timeline (one packet, two hops)', `${defs()}
+    <text x="20" y="36" font-size="12">Sender</text>
+    <text x="250" y="36" font-size="12">Router</text>
+    <text x="480" y="36" font-size="12">Receiver</text>
+    <line x1="40" y1="50" x2="40" y2="200" stroke="#bbb"/>
+    <line x1="270" y1="50" x2="270" y2="200" stroke="#bbb"/>
+    <line x1="500" y1="50" x2="500" y2="200" stroke="#bbb"/>
+    <rect x="50" y="60" width="100" height="22" fill="#5cb85c"/><text x="100" y="75" text-anchor="middle" font-size="11" fill="#fff">tx L/R1</text>
+    <rect x="150" y="60" width="70" height="22" fill="#6f7c91"/><text x="185" y="75" text-anchor="middle" font-size="11" fill="#fff">prop</text>
+    <rect x="280" y="100" width="40" height="22" fill="#9ec5e8"/><text x="300" y="115" text-anchor="middle" font-size="10">proc</text>
+    <rect x="325" y="100" width="55" height="22" fill="#f0ad4e"/><text x="352" y="115" text-anchor="middle" font-size="10">queue</text>
+    <rect x="385" y="100" width="100" height="22" fill="#5cb85c"/><text x="435" y="115" text-anchor="middle" font-size="11" fill="#fff">tx L/R2</text>
+    <rect x="485" y="140" width="70" height="22" fill="#6f7c91"/><text x="520" y="155" text-anchor="middle" font-size="11" fill="#fff">prop</text>
+    <text x="270" y="195" text-anchor="middle" font-size="12" fill="#5a6a7a">Store-and-forward: hop2 tx starts only after whole packet arrived</text>`, 220);
+}
+
+function dijkstraSvg() {
+  return wrap('Dijkstra idea: grow the finished set from the source', `${defs()}
+    ${box(40, 30, 70, 40, 'u', '#d9f5e5')}
+    ${box(200, 20, 70, 40, 'v', '#cfe3fb')}
+    ${box(200, 100, 70, 40, 'w', '#ffe8cc')}
+    ${box(380, 60, 70, 40, 'x', '#e8eef7')}
+    <text x="155" y="35" font-size="12">2</text>
+    <text x="155" y="105" font-size="12">5</text>
+    <text x="310" y="55" font-size="12">3</text>
+    <text x="310" y="115" font-size="12">1</text>
+    <line x1="110" y1="50" x2="200" y2="40" stroke="#2c4a6e" stroke-width="2"/>
+    <line x1="110" y1="50" x2="200" y2="120" stroke="#2c4a6e" stroke-width="2"/>
+    <line x1="270" y1="40" x2="380" y2="70" stroke="#2c4a6e" stroke-width="2"/>
+    <line x1="270" y1="120" x2="380" y2="90" stroke="#2c4a6e" stroke-width="2"/>
+    <text x="40" y="160" font-size="12" fill="#2f6f4e">Finished N′ starts as {u}</text>
+    <text x="40" y="180" font-size="12" fill="#5a6a7a">Always add unfinished node with smallest D(·), then update neighbours</text>
+    <text x="40" y="200" font-size="12" fill="#5a6a7a">D(v)=min(D(v), D(w)+c(w,v)) after adding w</text>`, 220);
+}
+
+function subnetBitsSvg() {
+  const bits = [];
+  for (let i = 0; i < 32; i++) {
+    const fill = i < 26 ? '#4a90d9' : '#f0ad4e';
+    bits.push(`<rect x="${40 + i * 17}" y="55" width="15" height="36" fill="${fill}" stroke="#1b2b40"/>`);
+  }
+  return wrap('IPv4 /26 bit map (network vs host bits)', `${defs()}
+    <text x="40" y="40" font-size="13" fill="#1b2b40">32 bits total</text>
+    ${bits.join('')}
+    <text x="40" y="120" font-size="12" fill="#4a90d9">First 26 bits = network / prefix (blue)</text>
+    <text x="40" y="140" font-size="12" fill="#b36b00">Last 6 bits = host field (orange)</text>
+    <text x="40" y="170" font-size="12" fill="#5a6a7a">2^6 = 64 addresses in the block · usable hosts = 64 − 2 = 62</text>
+    <text x="40" y="195" font-size="12" fill="#5a6a7a">Example block starts: .0 / .64 / .128 / .192 inside a /24</text>`, 220);
+}
+
+function slottedAlohaSvg() {
+  return wrap('Slotted ALOHA: one success needs exactly one transmitter', `${defs()}
+    ${box(30, 40, 120, 40, 'Slot t', '#e8eef7')}
+    ${box(30, 100, 120, 40, 'Slot t+1', '#e8eef7')}
+    ${box(30, 160, 120, 40, 'Slot t+2', '#e8eef7')}
+    ${box(200, 40, 180, 40, '2 stations send → collision', '#ffd0d0')}
+    ${box(200, 100, 180, 40, 'Exactly 1 sends → SUCCESS', '#d9f5e5')}
+    ${box(200, 160, 180, 40, '0 send → idle', '#cfe3fb')}
+    <text x="420" y="90" font-size="12" fill="#5a6a7a">P(success one node)</text>
+    <text x="420" y="110" font-size="12" fill="#1b2b40">= p(1−p)^{N−1}</text>
+    <text x="420" y="150" font-size="12" fill="#5a6a7a">Max efficiency ≈ 1/e</text>
+    <text x="420" y="170" font-size="12" fill="#1b2b40">≈ 0.37</text>`, 230);
+}
+
+function gbnVsSrSvg() {
+  return wrap('GBN vs Selective Repeat after packet 2 is lost', `${defs()}
+    <text x="40" y="36" font-size="13" fill="#1b2b40">Go-Back-N</text>
+    <text x="360" y="36" font-size="13" fill="#1b2b40">Selective Repeat</text>
+    ${box(30, 50, 250, 50, 'Resend 2,3,4… from loss', '#ffd0d0')}
+    ${box(30, 120, 250, 50, 'Receiver window = 1\n(discard out-of-order)', '#ffe8cc')}
+    ${box(350, 50, 250, 50, 'Resend only missing 2', '#d9f5e5')}
+    ${box(350, 120, 250, 50, 'Receiver buffers\nout-of-order ACKs', '#cfe3fb')}
+    <text x="320" y="210" text-anchor="middle" font-size="12" fill="#5a6a7a">Both use a send window; they differ on what is retransmitted and buffered</text>`, 230);
+}
+
+function dnsSvg() {
+  return wrap('Iterative DNS timing sketch', `${defs()}
+    ${box(20, 80, 100, 44, 'Client', '#e8eef7')}
+    ${box(150, 80, 110, 44, 'Local DNS', '#cfe3fb')}
+    ${box(300, 30, 90, 40, 'Root', '#ffe8cc')}
+    ${box(300, 90, 90, 40, 'TLD', '#ffe8cc')}
+    ${box(300, 150, 90, 40, 'Auth', '#d9f5e5')}
+    ${arrow(125, 102, 148, 102)}
+    ${arrow(265, 95, 298, 50)}
+    ${arrow(265, 102, 298, 110)}
+    ${arrow(265, 110, 298, 165)}
+    <text x="470" y="100" font-size="12" fill="#5a6a7a">Sum the RTTs on</text>
+    <text x="470" y="120" font-size="12" fill="#5a6a7a">each query leg</text>
+    <text x="470" y="150" font-size="12" fill="#5a6a7a">Caching removes</text>
+    <text x="470" y="170" font-size="12" fill="#5a6a7a">some legs</text>`, 220);
+}
+
+function circuitPacketSvg() {
+  return wrap('Circuit reserve vs packet share', `${defs()}
+    ${box(40, 40, 240, 70, 'Circuit: reserved slice\neven while idle', '#ffe8cc')}
+    ${box(360, 40, 240, 70, 'Packet: send when active\nqueues if overload', '#cfe3fb')}
+    <text x="320" y="150" text-anchor="middle" font-size="12" fill="#5a6a7a">Bursty users → packet switching can admit more users for same peak R</text>
+    <text x="320" y="175" text-anchor="middle" font-size="12" fill="#5a6a7a">Cost: variable delay and possible loss when too many are active</text>`, 200);
+}
+
+

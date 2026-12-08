@@ -1,7 +1,7 @@
 /** Extra visuals layered onto lessons (charts, diagrams, interactives). */
 export const lessonVisuals = {
   'n-overview': {
-    diagrams: ['layers', 'delayPipe'],
+    diagrams: ['layers', 'delayPipe', 'delayTimeline', 'circuitPacket'],
     charts: [
       { name: 'delayStack', caption: 'Four delay components on one hop (example ms)' },
       { name: 'throughputLoad', caption: 'Throughput rises then saturates; delay blows up near overload' },
@@ -9,20 +9,21 @@ export const lessonVisuals = {
     interactives: [],
   },
   'n-packet-switch': {
-    diagrams: ['mux'],
+    diagrams: ['mux', 'circuitPacket'],
     charts: [{ name: 'muxProb', caption: 'Binomial activity: red bars are states where the queue grows' }],
     interactives: ['muxSlider'],
   },
   'n-http': {
-    diagrams: ['httpTimeline', 'httpPersistent'],
+    diagrams: ['httpTimeline', 'httpPersistent', 'dnsIterative'],
     charts: [
       { name: 'httpTimelineBars', caption: 'Non-persistent serial RTT slots (tx neglected)' },
       { name: 'httpCompare', caption: 'Relative page time across HTTP modes' },
+      { name: 'httpModeRTT', caption: 'RTT counts for 1 HTML + 8 objects (original analogue)' },
     ],
     interactives: [],
   },
   'n-transport': {
-    diagrams: ['tcpHandshake', 'tcpReliable'],
+    diagrams: ['tcpHandshake', 'tcpReliable', 'gbnVsSr'],
     charts: [
       { name: 'rttEstimate', caption: 'SampleRTT → EstimatedRTT → TimeoutInterval' },
       { name: 'windowSlide', caption: 'Which packets sit inside the send window' },
@@ -38,30 +39,53 @@ export const lessonVisuals = {
     interactives: ['cwndSlider'],
   },
   'n-network': {
-    diagrams: ['forwardRoute', 'natFlow'],
+    diagrams: ['forwardRoute', 'natFlow', 'subnetBits'],
     charts: [
       { name: 'natTableLoad', caption: 'NAT entry needs address/port/protocol state' },
-      { name: 'throughputLoad', caption: 'Routing/forwarding efficiency still meets congestion at high load' },
+      { name: 'subnetHosts', caption: 'Usable hosts vs prefix length' },
     ],
     interactives: [],
   },
   'n-link-wireless': {
-    diagrams: ['wifiAccess', 'layers'],
+    diagrams: ['wifiAccess', 'slottedAloha', 'layers'],
     charts: [
+      { name: 'alohaEfficiency', caption: 'Pure vs slotted ALOHA throughput vs load G' },
       { name: 'wirelessCollision', caption: 'Sense, defer, transmit, ACK (CSMA/CA sketch)' },
       { name: 'delayStack', caption: 'Link delay still includes queue/tx/prop pieces below IP' },
-      { name: 'throughputLoad', caption: 'Shared wireless medium: load up, collisions/deferrals hurt useful throughput' },
     ],
     interactives: [],
   },
   'n-calc-bootcamp': {
-    diagrams: ['httpTimeline', 'tcpHandshake'],
+    diagrams: ['storeForward', 'delayTimeline', 'httpTimeline', 'tcpHandshake', 'gbnVsSr'],
     charts: [
+      { name: 'storeForwardCompare', caption: 'Whole message vs packet pipelining (relative time)' },
       { name: 'httpCompare', caption: 'HTTP mode comparison' },
       { name: 'rttEstimate', caption: 'RTT estimator drill' },
       { name: 'muxProb', caption: 'Multiplexing probability drill' },
     ],
     interactives: ['muxSlider'],
+  },
+
+  'n-routing': {
+    diagrams: ['dijkstraStep', 'forwardRoute'],
+    charts: [
+      { name: 'dijkstraCost', caption: 'Final Dijkstra costs from S in the lesson worked example' },
+    ],
+    interactives: [],
+  },
+  'n-subnetting': {
+    diagrams: ['subnetBits', 'natFlow'],
+    charts: [
+      { name: 'subnetHosts', caption: 'Usable hosts = 2^(host bits) − 2' },
+    ],
+    interactives: [],
+  },
+  'n-primer': {
+    diagrams: ['layers', 'delayPipe', 'circuitPacket'],
+    charts: [
+      { name: 'delayStack', caption: 'Meet the four delay names with example ms' },
+    ],
+    interactives: [],
   },
   'm-bayes': {
     diagrams: ['bayesFlow'],
@@ -202,49 +226,52 @@ export const lessonVisuals = {
     interactives: [],
   },
   'n-segmentation': {
-    diagrams: ['delayPipe'],
+    diagrams: ['storeForward', 'delayTimeline'],
     charts: [
-      { name: 'httpCompare', caption: 'Segmentation is another pipelining idea: overlap hop transmissions' },
-      { name: 'delayStack', caption: 'Per-hop transmission dominates these exam questions when prop is ignored' },
+      { name: 'storeForwardCompare', caption: 'Segmentation pipelines packets across hops' },
+      { name: 'delayStack', caption: 'Per-hop delay pieces (when not ignored)' },
     ],
     interactives: [],
   },
   'n-cache-access': {
-    diagrams: ['httpPersistent'],
+    diagrams: ['httpPersistent', 'delayPipe'],
     charts: [
-      { name: 'throughputLoad', caption: 'Access link intensity ρ=Δβ: delay explodes as ρ→1' },
+      { name: 'throughputLoad', caption: 'Access link overload raises delay sharply' },
       { name: 'httpCompare', caption: 'Cache hits avoid the expensive access+Internet path' },
     ],
     interactives: [],
   },
   'n-http-tx': {
-    diagrams: ['httpTimeline', 'httpPersistent'],
+    diagrams: ['httpTimeline', 'httpPersistent', 'dnsIterative'],
     charts: [
-      { name: 'httpTimelineBars', caption: 'Count handshakes carefully' },
+      { name: 'httpModeRTT', caption: 'RTT-only comparison' },
       { name: 'httpCompare', caption: 'Add L/R whenever sizes are given' },
     ],
     interactives: [],
   },
   'n-gbn-sr': {
-    diagrams: ['tcpReliable'],
-    charts: [{ name: 'windowSlide', caption: 'Pipeline window: which packets are outstanding' }],
+    diagrams: ['gbnVsSr', 'tcpReliable'],
+    charts: [{ name: 'windowSlide', caption: 'Send window occupancy idea' }],
     interactives: ['windowSlider'],
   },
   'n-aloha-mac': {
-    diagrams: ['wifiAccess'],
+    diagrams: ['slottedAloha', 'wifiAccess'],
     charts: [
+      { name: 'alohaEfficiency', caption: 'Efficiency curves for pure and slotted ALOHA' },
       { name: 'wirelessCollision', caption: 'Random access timing sketch' },
-      { name: 'throughputLoad', caption: 'Efficiency vs load for shared media (illustrative)' },
     ],
     interactives: [],
   },
   'n-prefix-arp': {
-    diagrams: ['forwardRoute', 'natFlow'],
-    charts: [{ name: 'natTableLoad', caption: 'Statefulness appears in NAT; ARP caches are local' }],
+    diagrams: ['forwardRoute', 'subnetBits', 'natFlow'],
+    charts: [
+      { name: 'subnetHosts', caption: 'Prefix length vs address count intuition' },
+      { name: 'natTableLoad', caption: 'Statefulness appears in NAT; ARP caches are local' },
+    ],
     interactives: [],
   },
   'n-e2e-numeric': {
-    diagrams: ['delayPipe'],
+    diagrams: ['delayPipe', 'delayTimeline', 'storeForward'],
     charts: [{ name: 'delayStack', caption: 'Add tx + prop + proc across the path' }],
     interactives: [],
   },

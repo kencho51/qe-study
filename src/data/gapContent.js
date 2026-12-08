@@ -4,6 +4,37 @@
  */
 export const gapLessons = {
 
+  'n-primer': {
+    id: 'n-primer',
+    course: 'cs5222',
+    title: 'CS5222 words you will need (absolute beginner)',
+    minutes: 40,
+    concepts: [
+      {
+        heading: 'Start here before any calculation',
+        body: 'Open Past-paper studio and complete the CS5222 primer cards from top to bottom. Learn everyday meanings first: packet, bandwidth, the four delays, RTT, store-and-forward, circuit vs packet, cwnd, subnet prefix, NAT, Dijkstra vs distance vector, ALOHA, and GBN vs SR.',
+      },
+      {
+        heading: 'What success looks like today',
+        body: 'You can explain each idea in your own words, write the matching exam word, and redo the tiny numeric example with the book closed.',
+      },
+    ],
+    formulas: [
+      'd_trans = L/R',
+      'd_prop = d/s',
+      'Usable hosts = 2^(host bits) − 2',
+      'Multi-packet multi-link: T ≈ (N + P − 1)·(L/R)',
+    ],
+    worked: {
+      title: 'Tiny checklist from the primer',
+      steps: [
+        'Write L/R for a 8,000-bit packet on 2 Mbps → 4 ms.',
+        'Write usable hosts for /26 → 62.',
+        'Say out loud: client can send data after ~1 RTT; server often gets it after ~1.5 RTT.',
+      ],
+    },
+  },
+
   'm-primer': {
     id: 'm-primer',
     course: 'cs5489',
@@ -57,11 +88,13 @@ export const gapLessons = {
       'With N packets of size Lp: T ≈ H·(Lp/R) + (N−1)·(Lp/R)',
     ],
     worked: {
-      title: '2021 Q1a style numbers (rewritten)',
+      title: 'Original analogue: message vs packets',
       steps: [
-        'Message 8×10^6 bits, R=2 Mbps, H=3 hops (source–switch–switch–dest pattern as in the figure).',
-        'No segmentation: 8e6/2e6 = 4 s per hop → 12 s end-to-end.',
-        '800 packets × 10,000 bits: Lp/R = 5 ms. First packet end-to-end 15 ms; then 799×5 ms → about 4.01 s.',
+        'Message M = 6×10^6 bits, R = 3 Mbps, H = 3 store-and-forward hops. Ignore prop/queue.',
+        'No segmentation: time per hop = 6e6/3e6 = 2 s → total 3×2 = 6 s.',
+        'Split into P = 300 packets of Lp = 20,000 bits: Lp/R = 20e3/3e6 ≈ 6.67 ms.',
+        'Pipelined total ≈ (H + P − 1)·(Lp/R) = (3+300−1)·6.67 ms ≈ 2.01 s.',
+        'Savings come from overlapping transmission of later packets on earlier links.',
       ],
     },
   },
@@ -86,11 +119,12 @@ export const gapLessons = {
       'with cache miss rate m: use intensity m·Δβ for access delay on misses; average = (1−m)·0 + m·(access_miss + InternetDelay)',
     ],
     worked: {
-      title: '2020 Q1e style (numbers aligned to that paper)',
+      title: 'Original analogue: institutional cache delay',
       steps: [
-        'L=800 kb = 8×10^5 bits, R=16 Mbps, β=15 /s, Internet delay=3 s.',
-        'Δ = 8e5/16e6 = 0.05 s. ρ=Δβ=0.75. Access delay=0.05/(1−0.75)=0.2 s. Total=0.2+3=3.2 s.',
-        'Miss rate 0.4: intensity 0.4·0.75=0.3. Access_miss=0.05/(1−0.3)≈0.071 s. Miss total≈3.071 s. Average≈0.4·3.071≈1.23 s.',
+        'Average object L = 500 kb = 5×10^5 bits. Access rate R = 10 Mbps. Arrival rate β = 12 /s. Internet delay = 2.5 s.',
+        'Δ = 5e5/10e6 = 0.05 s. ρ = Δβ = 0.6. Access delay = 0.05/(1−0.6) = 0.125 s. Total without cache = 0.125+2.5 = 2.625 s.',
+        'Miss rate m = 0.35: intensity on access link = 0.35·0.6 = 0.21. Access_miss = 0.05/(1−0.21) ≈ 0.063 s.',
+        'Average response ≈ (1−0.35)·0 + 0.35·(0.063+2.5) ≈ 0.35·2.563 ≈ 0.90 s.',
       ],
     },
   },
@@ -115,11 +149,13 @@ export const gapLessons = {
       'Persistent (no DNS): (2·RTT + L_html/R) + Σ_extra (RTT + L_j/R)   [check the paper’s exact handshake counting]',
     ],
     worked: {
-      title: '2022-11 Q1b style',
+      title: 'Original analogue: HTML + 6 images with L/R',
       steps: [
-        'HTML 1 KB, five images 50 KB each, R=1 Mbps, RTT=100 ms. Use 1 KB=8000 bits if the paper uses that convention, or 1 kbyte=1024×8 as stated; follow the paper note (M=10^6, k=10^3).',
-        'With k=10^3: HTML=8000 bits → 8 ms tx; each image=400,000 bits → 400 ms tx.',
-        'Non-persist: 6 objects × (2·100 ms + tx_i). Persistent: handshake once then request/response per object without new handshakes.',
+        'RTT = 60 ms. R = 2 Mbps. HTML = 16,000 bits. Each of 6 images = 200,000 bits. Use decimal units.',
+        'tx_html = 16000/2e6 = 8 ms. tx_img = 200000/2e6 = 100 ms.',
+        'Non-persistent serial: 7 objects each cost about 2·RTT + tx_i = 120 ms + tx_i. Total = 7·120 + 8 + 6·100 = 840 + 8 + 600 = 1448 ms.',
+        'Persistent (no parallel): 1·RTT handshake + (RTT+tx) per object ≈ 60 + 7·60 + 8 + 600 = 60+420+608 = 1088 ms (confirm the paper’s handshake counting).',
+        'Always draw the timeline before multiplying.',
       ],
     },
   },
@@ -127,27 +163,30 @@ export const gapLessons = {
     id: 'n-gbn-sr',
     course: 'cs5222',
     title: 'Go-Back-N vs Selective Repeat ACKs',
-    minutes: 35,
+    minutes: 40,
     concepts: [
       {
-        heading: 'QE pattern',
-        body: '2022-11 Q1c asks which ACKs the sender sees if pkt5 is lost under GBN versus SR, window 8, packets 0..7.',
+        heading: 'Plain words first',
+        body: 'Both protocols let the sender have several unacked packets in flight (a window). Go-Back-N: the receiver only keeps the next in-order packet; after a loss the sender rewinds and resends from that lost packet onward. Selective Repeat: the receiver can park out-of-order packets in a buffer; the sender retransmits only the missing ones.',
       },
       {
-        heading: 'Method',
-        body: 'GBN uses cumulative ACK of the next expected in-order byte/packet. After loss of pkt5, receiver keeps ACKing 5 (or ACK4 depending on ACK numbering convention in the course figure). Packets 6–7 may arrive but are discarded by classic GBN receiver, so no new cumulative progress. SR buffers out-of-order and ACKs individually, so pkt6 and pkt7 can be ACKed even if 5 is missing.',
+        heading: 'ACK behaviour to memorise',
+        body: 'GBN uses a cumulative ACK of the next expected in-order packet. After a hole, that cumulative ACK freezes. SR sends an ACK for each successfully received packet number, even if earlier numbers are still missing.',
       },
     ],
     formulas: [
       'GBN: cumulative ACK; loss freezes the cumulative point',
-      'SR: per-packet ACK; window advances on individual successes',
+      'SR: per-packet ACK; only missing packets are retransmitted',
+      'Utilisation idea: larger window helps up to about Bandwidth×RTT',
     ],
+    diagram: 'gbnVsSr',
     worked: {
-      title: 'Window 8, lose pkt5 (conceptual answer skeleton)',
+      title: 'Original analogue: window 5, lose packet 2',
       steps: [
-        'Sender emits pkt0..pkt7.',
-        'GBN: ACKs advance while 0..4 succeed; after loss of 5, repeated ACK for next-expected 5; pkt6/7 do not advance cumulative ACK.',
-        'SR: individual ACKs for 0..4,6,7; missing ACK for 5 until retransmission.',
+        'Sender window N=5. Sends packets 0,1,2,3,4.',
+        'Packets 0 and 1 arrive. Packet 2 is lost. Packets 3 and 4 arrive.',
+        'GBN: receiver delivers 0,1 then discards 3 and 4 (waiting for 2). Sender keeps seeing cumulative ACK asking for 2. On timeout, resend 2,3,4 (and later new packets as the window allows).',
+        'SR: receiver ACKs 0,1,3,4 and buffers 3,4. On timeout, sender resends only 2. When 2 arrives, receiver delivers 2 then the buffered 3,4.',
       ],
     },
   },
@@ -162,8 +201,8 @@ export const gapLessons = {
         body: '2021 Q1e is numerical slotted ALOHA efficiency for 4 nodes. 2022-11 Q1f asks short definitions of ALOHA, slotted ALOHA, CSMA, CSMA/CD.',
       },
       {
-        heading: 'Slotted ALOHA efficiency',
-        body: 'N nodes, each transmits with probability p in a slot. Success probability for the system is N p (1−p)^{N−1}. Maximise over p: optimal p*=1/N, max efficiency (1−1/N)^{N−1} → 1/e as N→∞. Pure ALOHA has a larger vulnerable period, so lower efficiency.',
+        heading: 'Slotted ALOHA efficiency (plain words)',
+        body: 'Time is cut into slots. A slot succeeds only if exactly one station transmits. With N stations each transmitting with probability p, system success chance is N p (1−p)^{N−1}. Best p is about 1/N. Peak efficiency approaches 1/e ≈ 0.37 for large N. Pure ALOHA has a longer vulnerable period, so its peak is lower.',
       },
     ],
     formulas: [
@@ -172,12 +211,13 @@ export const gapLessons = {
       'η_max = (1−1/N)^{N−1}',
     ],
     worked: {
-      title: 'Four-node slotted ALOHA (2021 style)',
+      title: 'Original analogue: 5-node slotted ALOHA',
       steps: [
-        'η(p)=4p(1−p)^3.',
-        'dη/dp=0 → p*=1/4.',
-        'η*=4·(1/4)·(3/4)^3 = (3/4)^3 = 27/64 ≈ 0.422.',
-        'Pure ALOHA lower because vulnerability is about 2 frame times.',
+        'N=5 stations. Success probability η(p)=5p(1−p)^4.',
+        'Optimal p* = 1/N = 0.2.',
+        'η* = 5·0.2·(0.8)^4 = 1·0.4096 = 0.4096.',
+        'As N grows, η* approaches 1/e ≈ 0.368.',
+        'Pure ALOHA is lower because the vulnerable period is about two frame times.',
       ],
     },
   },
@@ -224,11 +264,13 @@ export const gapLessons = {
       'd_prop = distance / s',
     ],
     worked: {
-      title: '2022-11 Q1a style',
+      title: 'Original analogue: three links with prop and proc',
       steps: [
-        'L=1500 B=12000 bits; three links @ 2 Mbps → each tx=6 ms; two switches → proc 2×3=6 ms.',
-        'Distances 5000+4000+1000 km at 2.5e8 m/s → prop=(10^7 m)/(2.5e8)=40 ms total.',
-        'Total ≈ 3·6 + 6 + 40 = 64 ms.',
+        'Packet L = 10,000 bits. Three links each R = 5 Mbps. Two routers each add d_proc = 2 ms. Ignore queuing.',
+        'Each transmission = L/R = 10000/5e6 = 0.002 s = 2 ms → three transmissions = 6 ms.',
+        'Distances 800 km + 1200 km + 400 km = 2400 km = 2.4×10^6 m. Speed s = 2×10^8 m/s → prop = 2.4e6/2e8 = 0.012 s = 12 ms.',
+        'Processing = 2×2 = 4 ms.',
+        'Store-and-forward total ≈ 6 + 12 + 4 = 22 ms.',
       ],
     },
   },
@@ -445,6 +487,8 @@ export const coverageMatrix = [
   { year: '2022-11', q: 'Q1c', course: 'cs5222', topic: 'GBN vs SR ACKs; TimeoutInterval arithmetic', skill: 'calculation', status: 'covered', notes: 'n-gbn-sr + rtt charts/quizzes' },
   { year: '2022-11', q: 'Q1d', course: 'cs5222', topic: 'TCP Reno cwnd figure reading', skill: 'calculation', status: 'covered', notes: 'Interactive cwnd + quizzes' },
   { year: '2022-11', q: 'Q1e', course: 'cs5222', topic: 'NAT function/benefits/drawbacks', skill: 'definition', status: 'covered', notes: 'Network lesson + studio' },
+  { year: 'SemA-notes', q: 'routing', course: 'cs5222', topic: 'Dijkstra + distance vector (exam hint)', skill: 'calculation', status: 'covered', notes: 'New n-routing lesson + dijkstra diagram/chart' },
+  { year: 'SemA-notes', q: 'subnet', course: 'cs5222', topic: 'IPv4 subnetting usable hosts / VLSM drills', skill: 'calculation', status: 'covered', notes: 'New n-subnetting lesson + bit-map diagram' },
   { year: '2022-11', q: 'Q1f', course: 'cs5222', topic: 'ALOHA / slotted / CSMA / CSMA/CD definitions', skill: 'definition', status: 'covered', notes: 'n-aloha-mac' },
   // CS5489 part b across years
   { year: '2020', q: 'Q3b.1', course: 'cs5489', topic: 'CNN architecture + sizes for detector patch', skill: 'design', status: 'covered', notes: 'm-cnn + m-5489-exam-pattern + answers notes methods' },

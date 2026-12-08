@@ -633,6 +633,105 @@ const configs = {
     options: { scales: { y: { beginAtZero: true, max: 10 } } },
   }),
 
+  dijkstraCost: () => ({
+    type: 'bar',
+    data: {
+      labels: ['A', 'B', 'C', 'D'],
+      datasets: [
+        {
+          label: 'Final shortest-path cost from S (worked example)',
+          data: [3, 1, 5, 6],
+          backgroundColor: ['#4a90d9', '#5cb85c', '#f0ad4e', '#9b7edc'],
+        },
+      ],
+    },
+    options: {
+      plugins: { legend: { display: true } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'Path cost' } } },
+    },
+  }),
+
+  subnetHosts: () => ({
+    type: 'bar',
+    data: {
+      labels: ['/30', '/29', '/28', '/27', '/26', '/25', '/24'],
+      datasets: [
+        {
+          label: 'Usable hosts = 2^(32−ℓ) − 2',
+          data: [2, 6, 14, 30, 62, 126, 254],
+          backgroundColor: '#4a90d9',
+        },
+      ],
+    },
+    options: {
+      plugins: { legend: { display: true } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'Usable hosts' } } },
+    },
+  }),
+
+  alohaEfficiency: () => ({
+    type: 'line',
+    data: {
+      labels: ['0.1', '0.3', '0.5', '0.7', '0.9', '1.0', '1.2', '1.5', '2.0'],
+      datasets: [
+        {
+          label: 'Slotted ALOHA: G e^{−G}',
+          data: [0.090, 0.222, 0.303, 0.347, 0.366, 0.368, 0.361, 0.335, 0.271],
+          borderColor: '#2f6f4e',
+          tension: 0.2,
+        },
+        {
+          label: 'Pure ALOHA: G e^{−2G}',
+          data: [0.082, 0.165, 0.184, 0.173, 0.149, 0.135, 0.108, 0.074, 0.037],
+          borderColor: '#d9534f',
+          tension: 0.2,
+        },
+      ],
+    },
+    options: {
+      scales: {
+        x: { title: { display: true, text: 'Offered load G' } },
+        y: { beginAtZero: true, title: { display: true, text: 'Throughput (success rate)' } },
+      },
+    },
+  }),
+
+  storeForwardCompare: () => ({
+    type: 'bar',
+    data: {
+      labels: ['1 msg, 3 hops', '4 pkts pipelined, 3 hops'],
+      datasets: [
+        {
+          label: 'Relative end-to-end time (same total bits)',
+          data: [12, 3],
+          backgroundColor: ['#f0ad4e', '#5cb85c'],
+        },
+      ],
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'Relative time' } } },
+    },
+  }),
+
+  httpModeRTT: () => ({
+    type: 'bar',
+    data: {
+      labels: ['Non-persist serial', 'Persistent', 'Persist + 4 parallel'],
+      datasets: [
+        {
+          label: 'RTT count for 1 HTML + 8 objects (tx neglected)',
+          data: [18, 10, 4],
+          backgroundColor: ['#c0d8f5', '#7fbf7f', '#9b7edc'],
+        },
+      ],
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: 'RTT units' } } },
+    },
+  }),
+
   reviewRadar2: () => ({
     type: 'bar',
     data: {

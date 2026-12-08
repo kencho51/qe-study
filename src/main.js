@@ -9,6 +9,7 @@ import { gapLessons, examAnalogues, coverageMatrix, coverageSummary } from './da
 import { lessonExtras, extraModelAnswers, getModelAnswer, getQuizWorking } from './data/beginnerPack.js';
 import { cs5489ClearBlock } from './data/cs5489ClearBlock.js';
 import { cs5489Primer } from './data/cs5489Primer.js';
+import { cs5222Primer } from './data/cs5222Primer.js';
 import { loadState, markLessonComplete, markDayComplete, recordQuiz, resetProgress } from './lib/storage.js';
 import { renderDiagram } from './lib/diagrams.js';
 import { mountChart, destroyCharts, interactives, remountChart } from './lib/charts.js';
@@ -26,9 +27,12 @@ const app = document.getElementById('app');
 function modelForLesson(lessonId) {
   const map = {
     'm-primer': 'cs5489-full-block',
+    'n-primer': 'n-e2e-numeric',
     'm-cnn': 'm-5489-exam-pattern',
     'n-http': 'n-http-tx',
     'n-calc-bootcamp': 'n-e2e-numeric',
+    'n-routing': 'n-prefix-arp',
+    'n-subnetting': 'n-prefix-arp',
     'practice-csn': 'voice-aggregate',
     'practice-mnc': 'cs5489-full-block',
     'n-overview': 'n-e2e-numeric',
@@ -79,7 +83,7 @@ function beginnerHowCard() {
       <li>Copy the black <strong>Write this in the answer book</strong> block onto paper once, slowly.</li>
       <li>Cover the numbers, change them, and redo the same scaffold from memory.</li>
       <li>Take the daily MC quiz. After each check, read the full working, not only the letter.</li>
-      <li>In <strong>Past-paper studio</strong>, finish <strong>CS5489 words you will need</strong> before any scaffold. Then write a full answer under 25–40 minutes with books closed.</li>
+      <li>In <strong>Past-paper studio</strong>, finish <strong>CS5489 words you will need</strong> before ML scaffolds, and <strong>CS5222 words you will need</strong> before network calculation scaffolds. Then write a full answer under 25–40 minutes with books closed.</li>
     </ol>
     <p><strong>Study priority (keeps both sections):</strong> Front-load CS5489 part (b) until you can write the clear studio block closed-book. Keep CS5222 calculation days in the schedule every few days. The pass mark is 54.5/100 and each question is 50 marks, so one strong section alone cannot pass.</p>
   </section>`;
@@ -674,6 +678,28 @@ function renderCs5489Primer() {
   </section>`;
 }
 
+
+function renderCs5222Primer() {
+  const p = cs5222Primer;
+  return `<section class="card beginner-how" style="margin-bottom:16px">
+    <div class="step-label">CS5222 · do this before calculation scaffolds</div>
+    <h2>${p.title}</h2>
+    <p>${p.blurb}</p>
+    ${p.cards
+      .map(
+        (c) => `<details class="studio-part" style="margin:10px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#fff">
+      <summary style="cursor:pointer"><strong>${c.title}</strong></summary>
+      <div style="margin-top:10px">
+        <p><strong>Everyday meaning:</strong> ${c.plain}</p>
+        <p><strong>Exam word:</strong> ${c.examWord}</p>
+        <div class="answer-book" style="background:#1b2b40"><div class="answer-book-label">Tiny example</div>${escapeHtml(c.example)}</div>
+      </div>
+    </details>`
+      )
+      .join('')}
+  </section>`;
+}
+
 function renderCs5489ClearBlock() {
   const b = cs5489ClearBlock;
   return `${renderCs5489Primer()}
@@ -717,7 +743,7 @@ function renderCs5489ClearBlock() {
 function renderStudio() {
   const bankKeys = [
     'm-5489-exam-pattern','m-cnn-train','m-sliding-multitask',
-    'n-packet-switch','n-cache-access','n-segmentation','n-http-tx','n-e2e-numeric','n-transport','n-gbn-sr','n-congestion','n-aloha-mac','n-prefix-arp','n-network',
+    'n-packet-switch','n-cache-access','n-segmentation','n-http-tx','n-e2e-numeric','n-transport','n-gbn-sr','n-congestion','n-aloha-mac','n-prefix-arp','n-network','n-routing','n-subnetting',
     'batch-queue','cut-through','voice-aggregate','dns-loadbalance','bolt-design','offload-design',
   ];
   return `
@@ -729,6 +755,7 @@ function renderStudio() {
     </div>
     ${beginnerHowCard()}
     ${renderCs5489ClearBlock()}
+    ${renderCs5222Primer()}
     <section class="card" style="margin-bottom:16px">
       <h2>Other exam-book model answers</h2>
       <p class="muted">Open a topic when the daily schedule points here. Prefer CS5489 block above until it is fluent.</p>
