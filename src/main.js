@@ -10,6 +10,7 @@ import { lessonExtras, extraModelAnswers, getModelAnswer, getQuizWorking } from 
 import { cs5489ClearBlock } from './data/cs5489ClearBlock.js';
 import { cs5489Primer } from './data/cs5489Primer.js';
 import { cs5222Primer } from './data/cs5222Primer.js';
+import { termsForLesson, formulaChipsForLesson } from './data/lessonTerms.js';
 import { loadState, markLessonComplete, markDayComplete, recordQuiz, resetProgress } from './lib/storage.js';
 import { renderDiagram } from './lib/diagrams.js';
 import { mountChart, destroyCharts, interactives, remountChart } from './lib/charts.js';
@@ -429,15 +430,20 @@ function renderVisuals(les) {
 }
 
 
-function renderTermRail(primer, formulas, miniCheckHtml) {
-  const cards = primer.cards
-    .map(
-      (c) => `<details class="term-card">
-      <summary>${c.title}<span class="exam-word">${escapeHtml(c.examWord)}</span></summary>
+function renderTermRail(termSource, formulas, miniCheckHtml) {
+  const list = Array.isArray(termSource) ? termSource : termSource?.cards || [];
+  const cards = list
+    .map((c) => {
+      const title = c.title || c.examWord;
+      const example = c.example
+        ? `<div class="tiny-ex">${escapeHtml(c.example)}</div>`
+        : '';
+      return `<details class="term-card">
+      <summary>${escapeHtml(title)}<span class="exam-word">${escapeHtml(c.examWord)}</span></summary>
       <p class="plain">${c.plain}</p>
-      <div class="tiny-ex">${escapeHtml(c.example)}</div>
-    </details>`
-    )
+      ${example}
+    </details>`;
+    })
     .join('');
   const chips = (formulas || [])
     .map((f) => `<span class="formula-chip">${escapeHtml(f)}</span>`)
@@ -468,7 +474,6 @@ function renderFocusTopbar(les) {
 
 function renderCs5489FocusDesk(les) {
   const day = schedule.find((d) => d.lessonIds.includes(les.id));
-  const primer = cs5489Primer;
   const mini = `<div class="mini-check"><strong>Softmax mini-check:</strong> raw scores 2.0, 1.0, 0.1 become about 0.66, 0.24, 0.10. They add to 1. Predicted class = the first one (tallest share).</div>`;
   const main = `
     <div class="focus-intro">
@@ -570,7 +575,7 @@ function renderCs5489FocusDesk(les) {
     ${renderFocusTopbar(les)}
     <div class="lesson-focus">
       <section class="card lesson-focus__main">${main}</section>
-      ${renderTermRail(primer, les.formulas, mini)}
+      ${renderTermRail(termsForLesson(les.id), formulaChipsForLesson(les.id, les.formulas), mini)}
     </div>
     ${
       day?.dailyQuizId
@@ -588,7 +593,6 @@ function renderCs5489FocusDesk(les) {
 
 function renderCs5222FocusDesk(les) {
   const day = schedule.find((d) => d.lessonIds.includes(les.id));
-  const primer = cs5222Primer;
   const mini = `<div class="mini-check"><strong>Units mini-check:</strong> write bits and seconds before multiplying. 1 byte = 8 bits. 1 Mbps = 10^6 bits/s. Cable speed in many exam problems is 2×10^8 m/s.</div>`;
   const main = `
     <div class="focus-intro">
@@ -675,7 +679,7 @@ function renderCs5222FocusDesk(les) {
     ${renderFocusTopbar(les)}
     <div class="lesson-focus">
       <section class="card lesson-focus__main">${main}</section>
-      ${renderTermRail(primer, les.formulas, mini)}
+      ${renderTermRail(termsForLesson(les.id), formulaChipsForLesson(les.id, les.formulas), mini)}
     </div>
     ${
       day?.dailyQuizId
@@ -696,21 +700,8 @@ function renderLesson(id) {
   if (!les) return `<p>Lesson not found.</p>`;
   if (id === 'm-primer') return renderCs5489FocusDesk(les);
   if (id === 'n-primer') return renderCs5222FocusDesk(les);
-  const done = !!state.completedLessons[id];
   const day = schedule.find((d) => d.lessonIds.includes(id));
-  return `
-    <div class="topbar">
-      <div>
-        <h1>${les.title}</h1>
-        <p>About ${les.minutes} minutes · concepts with diagrams, plots, and interactives</p>
-      </div>
-      <div class="row">
-        ${courseChip(les.course)}
-        <button class="btn" data-nav="today">Back to day</button>
-        <button class="btn primary" data-complete-lesson="${les.id}">${done ? 'Completed ✓' : 'Mark lesson complete'}</button>
-      </div>
-    </div>
-    <section class="card lesson">
+  const main = `
       ${les.concepts.map((c) => `<div class="concept"><h4>${c.heading}</h4><p>${c.body}</p></div>`).join('')}
       ${
         les.formulas?.length
@@ -724,7 +715,13 @@ function renderLesson(id) {
       }
       ${renderModelAnswer(modelForLesson(les.id))}
       ${renderVisuals(les)}
-    </section>
+  `;
+  return `
+    ${renderFocusTopbar(les)}
+    <div class="lesson-focus">
+      <section class="card lesson-focus__main">${main}</section>
+      ${renderTermRail(termsForLesson(id), formulaChipsForLesson(id, les.formulas))}
+    </div>
     ${
       day?.dailyQuizId
         ? `<section class="card daily-quiz-banner" style="margin-top:16px">
@@ -1441,8 +1438,7 @@ function render() {
     bindLogin();
     return;
   }
-  const wide =
-    route.name === 'lesson' && (route.lessonId === 'm-primer' || route.lessonId === 'n-primer');
+  const wide = route.name === 'lesson';
   app.innerHTML = shell(bodyForRoute(), { wide });
   bind();
 }

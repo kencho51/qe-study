@@ -358,7 +358,7 @@ table.stats th, table.stats td { text-align: left; padding: 8px 6px; border-bott
   background: rgba(255,255,255,0.16);
 }
 
-/* Focus desk: two-column lesson (m-primer / n-primer) */
+/* Focus desk: two-column lesson + sticky Words rail (all lessons) */
 .main.main--focus {
   max-width: 1400px;
 }
