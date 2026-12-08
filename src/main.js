@@ -762,7 +762,7 @@ function renderQuiz(id) {
     <div class="topbar">
       <div>
         <h1>${quiz.title}</h1>
-        <p>${isDaily ? 'End-of-day MC check. ' : ''}Pass threshold ${(quiz.passScore * 100).toFixed(0)}%. Immediate feedback on submit; retry anytime.</p>
+        <p>${isDaily ? 'End-of-day MC check. ' : ''}Pass threshold ${(quiz.passScore * 100).toFixed(0)}%. Check any question for a plain-words walkthrough with steps and a small picture; retry anytime.</p>
       </div>
       <div class="row">
         ${courseChip(quiz.course)}
@@ -1159,6 +1159,61 @@ function refreshInteractive(key) {
   if (extra && spec.extraChart) remountChart(extra, spec.extraChart, params);
 }
 
+function escapeExplainHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** Build freshman-tutor teach-back HTML from rich quiz fields. */
+function renderRichExplain(q) {
+  const parts = [];
+  if (q.explain) {
+    parts.push(`<div class="explain-teach">${escapeExplainHtml(q.explain)}</div>`);
+  }
+  if (q.explainDiagram) {
+    parts.push(`<div class="explain-diagram">${renderDiagram(q.explainDiagram)}</div>`);
+  }
+  if (q.explainTable && Array.isArray(q.explainTable.headers) && Array.isArray(q.explainTable.rows)) {
+    const th = q.explainTable.headers.map((h) => `<th>${escapeExplainHtml(h)}</th>`).join('');
+    const rows = q.explainTable.rows
+      .map((row) => `<tr>${row.map((c) => `<td>${escapeExplainHtml(c)}</td>`).join('')}</tr>`)
+      .join('');
+    parts.push(`<table class="explain-table"><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table>`);
+  }
+  if (Array.isArray(q.explainSteps) && q.explainSteps.length) {
+    parts.push(
+      `<ol class="explain-steps">${q.explainSteps.map((s) => `<li>${escapeExplainHtml(s)}</li>`).join('')}</ol>`
+    );
+  }
+  let whyItems = [];
+  if (Array.isArray(q.whyWrong)) {
+    whyItems = q.whyWrong
+      .map((txt, i) => {
+        if (!txt) return '';
+        const letter = String.fromCharCode(65 + i);
+        return `<li><strong>Choice ${letter}:</strong> ${escapeExplainHtml(txt)}</li>`;
+      })
+      .filter(Boolean);
+  } else if (q.whyWrong && typeof q.whyWrong === 'object') {
+    whyItems = Object.entries(q.whyWrong).map(([k, txt]) => {
+      const letter = String.fromCharCode(65 + Number(k));
+      return `<li><strong>Choice ${letter}:</strong> ${escapeExplainHtml(txt)}</li>`;
+    });
+  }
+  if (whyItems.length) {
+    parts.push(
+      `<div class="explain-why-wrong"><div class="explain-why-title">Why the other choices fail</div><ul>${whyItems.join('')}</ul></div>`
+    );
+  }
+  if (q.type === 'short' && q.answerText) {
+    parts.push(`<div class="muted">Target idea: ${escapeExplainHtml(q.answerText)}</div>`);
+  }
+  return parts.join('');
+}
+
 function revealQuestion(card, q, response, { recordLabel = true } = {}) {
   const { ok } = scoreQuestion(q, response);
   const explain = card.querySelector('.explain');
@@ -1167,9 +1222,7 @@ function revealQuestion(card, q, response, { recordLabel = true } = {}) {
   const workingHtml = working
     ? `<details style="margin-top:10px" open><summary><strong>Full exam-style working</strong></summary>${renderModelAnswer(working)}</details>`
     : '';
-  explain.innerHTML = `<div class="${ok ? 'result-ok' : 'result-bad'}">${ok ? 'Correct' : 'Not yet'}</div>${q.explain || ''}${
-    q.type === 'short' && q.answerText ? `<div class="muted">Target idea: ${q.answerText}</div>` : ''
-  }${workingHtml}`;
+  explain.innerHTML = `<div class="${ok ? 'result-ok' : 'result-bad'}">${ok ? 'Correct' : 'Not yet'}</div>${renderRichExplain(q)}${workingHtml}`;
   card.classList.add('revealed', ok ? 'correct' : 'wrong');
   if (q.type === 'mc') {
     card.querySelectorAll('label[data-choice]').forEach((lab) => {

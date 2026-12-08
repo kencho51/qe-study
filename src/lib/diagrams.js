@@ -34,6 +34,14 @@ export function renderDiagram(name) {
     reluBeforeAfter: reluBeforeAfterSvg,
     maxpoolWindow: maxpoolWindowSvg,
     delayFourParts: delayFourPartsSvg,
+    spatialSizeCalc: spatialSizeCalcSvg,
+    receptiveFieldGrow: receptiveFieldGrowSvg,
+    featureMapChannels: featureMapChannelsSvg,
+    maxpoolDownsample: maxpoolDownsampleSvg,
+    flattenProduct: flattenProductSvg,
+    softmaxArgmax: softmaxArgmaxSvg,
+    timeoutInterval: timeoutIntervalSvg,
+    trainValCurves: trainValCurvesSvg,
   };
   const fn = map[name];
   if (!fn) return `<div class="diagram-card muted">Unknown diagram: ${name}</div>`;
@@ -485,3 +493,108 @@ function delayFourPartsSvg() {
     <text x="320" y="170" text-anchor="middle" font-size="12" fill="#5a6a7a">Nodal delay ≈ processing + queuing + transmission + propagation</text>
     <text x="320" y="195" text-anchor="middle" font-size="12" fill="#5a6a7a">Transmission = push time onto the wire. Propagation = travel time across distance.</text>`, 220);
 }
+
+function spatialSizeCalcSvg() {
+  return wrap('Valid convolution: how spatial size shrinks', `${defs()}
+    <text x="40" y="36" font-size="13" fill="#1b2b40">Input grid (example 8 wide)</text>
+    <rect x="40" y="50" width="320" height="40" fill="#e8eef7" stroke="#2c4a6e"/>
+    <text x="200" y="75" text-anchor="middle" font-size="12" fill="#1b2b40">8 cells</text>
+    <rect x="40" y="50" width="120" height="40" fill="#9ec5ef" opacity="0.55" stroke="#2c4a6e"/>
+    <text x="100" y="115" text-anchor="middle" font-size="12" fill="#1b2b40">5×5 filter covers 5 cells</text>
+    ${arrow(380, 70, 430, 70)}
+    ${box(440, 45, 160, 50, 'Valid = no pad', '#ffe8cc')}
+    <text x="320" y="150" text-anchor="middle" font-size="13" fill="#1b2b40">Formula: out = floor((in − kernel) / stride) + 1</text>
+    <text x="320" y="175" text-anchor="middle" font-size="12" fill="#5a6a7a">Example: (256 − 5) / 1 + 1 = 252  ·  Valid means no extra border pixels</text>
+    <text x="320" y="200" text-anchor="middle" font-size="12" fill="#5a6a7a">Spatial size = height and width of the output grid (not the channel count)</text>`, 220);
+}
+
+function receptiveFieldGrowSvg() {
+  return wrap('Receptive field (RF): how much of the photo one cell sees', `${defs()}
+    ${box(30, 40, 120, 90, 'Input\\nphoto', '#e8eef7')}
+    ${box(190, 55, 110, 60, 'Early map\\nsmall RF', '#cfe3fb')}
+    ${box(350, 45, 120, 80, 'Deeper map\\nlarger RF', '#9ec5ef')}
+    ${box(510, 55, 110, 60, 'Late map\\nbig RF', '#d9f5e5')}
+    ${arrow(155, 85, 185, 85)}
+    ${arrow(305, 85, 345, 85)}
+    ${arrow(475, 85, 505, 85)}
+    <circle cx="85" cy="85" r="10" fill="#f0ad4e" stroke="#2c4a6e"/>
+    <circle cx="245" cy="85" r="18" fill="none" stroke="#f0ad4e" stroke-width="3"/>
+    <circle cx="410" cy="85" r="28" fill="none" stroke="#f0ad4e" stroke-width="3"/>
+    <circle cx="565" cy="85" r="36" fill="none" stroke="#f0ad4e" stroke-width="3"/>
+    <text x="320" y="170" text-anchor="middle" font-size="12" fill="#1b2b40">RF = receptive field. Orange rings grow as you stack conv / pool.</text>
+    <text x="320" y="195" text-anchor="middle" font-size="12" fill="#5a6a7a">RF stays the same or grows. It does not shrink when you go deeper.</text>`, 220);
+}
+
+function featureMapChannelsSvg() {
+  return wrap('Feature maps and channels', `${defs()}
+    ${box(40, 50, 100, 100, 'Input\\nH×W×3', '#e8eef7')}
+    ${arrow(150, 100, 190, 100)}
+    <text x="220" y="40" font-size="12" fill="#1b2b40">One filter → one feature map</text>
+    <rect x="200" y="55" width="70" height="90" fill="#cfe3fb" stroke="#2c4a6e"/>
+    <rect x="280" y="55" width="70" height="90" fill="#9ec5ef" stroke="#2c4a6e"/>
+    <rect x="360" y="55" width="70" height="90" fill="#7eb0e5" stroke="#2c4a6e"/>
+    <text x="315" y="165" text-anchor="middle" font-size="12" fill="#1b2b40">Channels = how many maps (depth)</text>
+    ${arrow(450, 100, 490, 100)}
+    ${box(500, 55, 110, 90, 'Later:\\nsmaller H,W\\nmore channels', '#d9f5e5')}
+    <text x="320" y="195" text-anchor="middle" font-size="12" fill="#5a6a7a">Typical CNN pattern: height and width shrink, channel count rises</text>`, 220);
+}
+
+function maxpoolDownsampleSvg() {
+  return wrap('Max-pool 2×2 stride 2 downsamples', `${defs()}
+    <text x="80" y="36" font-size="12" fill="#1b2b40">4×4 feature map</text>
+    <rect x="40" y="50" width="40" height="40" fill="#cfe3fb" stroke="#2c4a6e"/><text x="60" y="75" text-anchor="middle" font-size="12">1</text>
+    <rect x="80" y="50" width="40" height="40" fill="#9ec5ef" stroke="#2c4a6e"/><text x="100" y="75" text-anchor="middle" font-size="12">7</text>
+    <rect x="120" y="50" width="40" height="40" fill="#cfe3fb" stroke="#2c4a6e"/><text x="140" y="75" text-anchor="middle" font-size="12">2</text>
+    <rect x="160" y="50" width="40" height="40" fill="#cfe3fb" stroke="#2c4a6e"/><text x="180" y="75" text-anchor="middle" font-size="12">0</text>
+    <rect x="40" y="90" width="40" height="40" fill="#cfe3fb" stroke="#2c4a6e"/><text x="60" y="115" text-anchor="middle" font-size="12">3</text>
+    <rect x="80" y="90" width="40" height="40" fill="#cfe3fb" stroke="#2c4a6e"/><text x="100" y="115" text-anchor="middle" font-size="12">4</text>
+    <rect x="120" y="90" width="40" height="40" fill="#9ec5ef" stroke="#2c4a6e"/><text x="140" y="115" text-anchor="middle" font-size="12">9</text>
+    <rect x="160" y="90" width="40" height="40" fill="#cfe3fb" stroke="#2c4a6e"/><text x="180" y="115" text-anchor="middle" font-size="12">1</text>
+    <rect x="40" y="50" width="80" height="80" fill="none" stroke="#f0ad4e" stroke-width="3"/>
+    <rect x="120" y="50" width="80" height="80" fill="none" stroke="#5cb85c" stroke-width="3"/>
+    ${arrow(230, 100, 300, 100)}
+    ${box(320, 60, 100, 50, 'out 7', '#ffe8cc')}
+    ${box(440, 60, 100, 50, 'out 9', '#d9f5e5')}
+    <text x="320" y="160" text-anchor="middle" font-size="12" fill="#1b2b40">Keep the max in each 2×2 window. Grid becomes about half as tall and wide.</text>
+    <text x="320" y="185" text-anchor="middle" font-size="12" fill="#5a6a7a">Also gives a little tolerance to small shifts (local translation tolerance).</text>`, 210);
+}
+
+function flattenProductSvg() {
+  return wrap('Flatten length = H × W × C', `${defs()}
+    ${box(60, 50, 140, 90, 'Feature volume\\nH × W × C', '#cfe3fb')}
+    ${arrow(220, 95, 300, 95)}
+    ${box(310, 50, 250, 90, 'One long vector\\nlength = H·W·C', '#d9f5e5')}
+    <text x="320" y="180" text-anchor="middle" font-size="12" fill="#1b2b40">Example: 7×7×128 → flatten length 6272, then feed a dense (FC) layer</text>`, 210);
+}
+
+function softmaxArgmaxSvg() {
+  return wrap('Softmax shares → argmax picks the class', `${defs()}
+    ${box(40, 60, 120, 70, 'Raw scores\\n2.0, 1.0, 0.1', '#e8eef7')}
+    ${arrow(170, 95, 220, 95)}
+    ${box(230, 50, 160, 90, 'Softmax\\n0.66, 0.24, 0.10\\n(sum = 1)', '#cfe3fb')}
+    ${arrow(400, 95, 450, 95)}
+    ${box(460, 60, 140, 70, 'Argmax\\n→ metal', '#d9f5e5')}
+    <text x="320" y="180" text-anchor="middle" font-size="12" fill="#5a6a7a">Softmax = turn scores into positive shares that add to 1. Argmax = pick the largest share.</text>`, 210);
+}
+
+function timeoutIntervalSvg() {
+  return wrap('TCP TimeoutInterval from RTT estimates', `${defs()}
+    ${box(40, 55, 150, 70, 'SampleRTT\\nthis round trip', '#e8eef7')}
+    ${arrow(200, 90, 240, 90)}
+    ${box(250, 40, 170, 100, 'EstimatedRTT\\n+ DevRTT\\n(smoothed)', '#cfe3fb')}
+    ${arrow(430, 90, 470, 90)}
+    ${box(480, 55, 140, 70, 'Timeout ≈\\nEst + 4·Dev', '#d9f5e5')}
+    <text x="320" y="180" text-anchor="middle" font-size="12" fill="#1b2b40">TimeoutInterval should sit above EstimatedRTT by a DevRTT safety margin.</text>`, 210);
+}
+
+function trainValCurvesSvg() {
+  return wrap('Read train vs validation curves', `${defs()}
+    <text x="80" y="40" font-size="12" fill="#1b2b40">Loss ↓ is better</text>
+    <polyline points="60,60 120,100 180,130 240,145 300,155" fill="none" stroke="#2f6f4e" stroke-width="3"/>
+    <polyline points="60,70 120,95 180,90 240,70 300,40" fill="none" stroke="#8b2e2e" stroke-width="3"/>
+    <text x="310" y="160" font-size="12" fill="#2f6f4e">train ↓</text>
+    <text x="310" y="45" font-size="12" fill="#8b2e2e">val ↑ → overfit</text>
+    ${box(400, 70, 200, 80, 'Fix: regularise,\\naugment, early stop,\\nmore data / simplify', '#ffe8cc')}
+    <text x="320" y="200" text-anchor="middle" font-size="12" fill="#5a6a7a">Both high → underfit (need capacity or longer training). Train good, val bad → overfit.</text>`, 220);
+}
+
