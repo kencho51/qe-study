@@ -677,9 +677,9 @@ export const quizzes = {
         id: 'pm2',
         type: 'short',
         prompt: 'Write categorical cross-entropy for C classes in words or symbols.',
-        answerText: '−Σ_c y_c log p_c  (one-hot y, softmax p)',
+        answerText: 'In words: minus the logarithm of the probability the model gave to the true class. (Exam symbol: −Σ_c y_c log p_c.) Lower is better.',
         rubrics: ['log', 'y', 'p'],
-        explain: 'Standard CE.',
+        explain: 'Cross-entropy loss is a training penalty. In plain words: take the probability the model gave to the true class and write minus its logarithm. If the true class got 0.70, loss = −log(0.70) ≈ 0.36 (good). If it got 0.20, loss = −log(0.20) ≈ 1.61 (bad). The exam symbol −Σ_c y_c log p_c adds one term per class, but the one-hot label y_c is 1 only for the true class and 0 for all others, so only the true-class term is left.',
       },
       {
         id: 'pm3',

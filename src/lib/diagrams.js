@@ -216,7 +216,7 @@ function bayesSvg() {
     ${arrow(310, 102, 360, 102)}
     ${box(360, 80, 140, 44, 'Posterior P(C|x)', '#cfe3fb')}
     ${arrow(510, 102, 560, 102)}
-    ${box(560, 80, 60, 44, 'argmax', '#d9f5e5')}`);
+    ${box(552, 80, 80, 44, 'pick largest', '#d9f5e5')}`);
 }
 
 function marginSvg() {
@@ -568,13 +568,13 @@ function flattenProductSvg() {
 }
 
 function softmaxArgmaxSvg() {
-  return wrap('Softmax shares → argmax picks the class', `${defs()}
+  return wrap('Softmax shares → pick the largest share', `${defs()}
     ${box(40, 60, 120, 70, 'Raw scores\\n2.0, 1.0, 0.1', '#e8eef7')}
     ${arrow(170, 95, 220, 95)}
     ${box(230, 50, 160, 90, 'Softmax\\n0.66, 0.24, 0.10\\n(sum = 1)', '#cfe3fb')}
     ${arrow(400, 95, 450, 95)}
-    ${box(460, 60, 140, 70, 'Argmax\\n→ metal', '#d9f5e5')}
-    <text x="320" y="180" text-anchor="middle" font-size="12" fill="#5a6a7a">Softmax = turn scores into positive shares that add to 1. Argmax = pick the largest share.</text>`, 210);
+    ${box(460, 60, 140, 70, 'Pick largest\\n→ metal', '#d9f5e5')}
+    <text x="320" y="180" text-anchor="middle" font-size="12" fill="#5a6a7a">Softmax = turn scores into positive shares that add to 1. The last box picks the largest share.</text>`, 210);
 }
 
 function timeoutIntervalSvg() {

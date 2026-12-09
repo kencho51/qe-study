@@ -175,6 +175,7 @@ Time = Σ (2×RTT + t_i)
      = 6 × 0.2 + (0.008 + 2.0)
      = 1.2 + 2.008
      = 3.208 seconds.
+In words (Σ = add up): add (2 × RTT + that object’s transmission time t_i) once for every object, here 6 objects.
 
 (ii) Persistent HTTP
 One TCP setup for the page, then objects on the same connection.
@@ -469,9 +470,13 @@ Design reasons (write 4–6 sentences):
 3) ReLU is simple and helps training compared with saturating sigmoids in deep stacks.
 4) Max-pooling reduces spatial size and computation and adds local shift tolerance.
 5) Softmax + categorical cross-entropy for multi-class classification:
-   L = − Σ_c y_c log p_c.
+   Cross-entropy loss = minus the logarithm of the probability the model gave to the TRUE class. Lower is better.
+   Worked: if the true class got 0.70, loss = −log(0.70) ≈ 0.36 (good).
+           if the true class got 0.20, loss = −log(0.20) ≈ 1.61 (bad).
+   Why no sum over classes: the one-hot label is 1 for the true class and 0 for every other class, so only the true-class term survives.
+   (Exam symbol you may see: L = − Σ_c y_c log p_c.)
 
-Final: the predicted class is argmax_c p_c.`,
+Final: the predicted class is the class with the largest softmax probability (argmax is only a short name).`,
     ['Giving layer names without output sizes.', 'Forgetting RF or the loss.']
   ),
 
@@ -570,6 +575,8 @@ Average queuing delay
 = (1/N) × Σ_{i=0}^{N−1} i × (L/R)
 = (L/R) × (1/N) × (N−1)N/2
 = (N−1)/2 × (L/R).
+
+In words (Σ = add up): add the waiting time i × L/R of every packet (0, 1, 2, ... up to N−1 transmission times), then divide by N.
 
 If a new batch of N packets arrives every N×(L/R) seconds (just as the previous batch finishes), the pattern repeats, so the long-run average queuing delay stays (N−1)/2 × (L/R).
 
@@ -743,7 +750,7 @@ Final: label (A) reason + design, then (B) one concrete mechanism + why.`,
       'Receptive field (RF) is how many original image pixels one unit can “see.” It starts at 1 and grows when you stack convolutions and pooling. Markers like a RF column because it shows deeper layers see larger object parts.',
       'ReLU is an activation: output = max(0, x). It is a simple non-linear switch used after many convolutions.',
       'Softmax turns raw class scores into probabilities that sum to 1. The predicted class is the largest probability.',
-      'Cross-entropy loss compares the predicted probabilities with the true one-hot label. For class c, if the true label is class c, loss is − log(p_c). For multiple classes, L = − Σ_c y_c log p_c, where y_c is 1 for the true class and 0 otherwise.',
+      'Cross-entropy loss compares the predicted probabilities with the true one-hot label. In plain words: cross-entropy loss = minus the logarithm of the probability the model gave to the TRUE class. Lower is better. Worked: true class got 0.70 → loss = −log(0.70) ≈ 0.36 (good); true class got 0.20 → loss = −log(0.20) ≈ 1.61 (bad). Why no sum over classes: the one-hot label is 1 for the true class and 0 for every other class, so only the true-class term survives. (Exam symbol you may see: L = − Σ_c y_c log p_c.)',
       'Data augmentation makes extra training images by small legal changes (shift, rotate a little, brightness) without changing the label. It is not free new real photos, but it helps when the dataset is small.',
       'Overfitting means the model memorises training images and fails on new validation images. Underfitting means it is weak on both.',
       'What to write first on (b.4): name the twist asked (window / embed / multi-task / many-class), give 2–3 disadvantages or constraints, then a concrete fix for each.',
@@ -803,10 +810,13 @@ After Conv1 (3×3), each unit sees a 3×3 patch (RF = 3).
 Pooling and later 3×3 convolutions enlarge RF step by step to about 22 pixels in this design, so deeper layers can see a useful part of the 128×128 object, not only a tiny edge.
 
 Loss function:
-I train with categorical cross-entropy
-L = − Σ_{c=1}^{3} y_c log p_c
-where y is the one-hot label and p = softmax outputs.
-Predicted class = argmax_c p_c.
+I train with categorical cross-entropy.
+Cross-entropy loss = minus the logarithm of the probability the model gave to the TRUE class. Lower is better.
+   Worked: if the true class got 0.70, loss = −log(0.70) ≈ 0.36 (good).
+           if the true class got 0.20, loss = −log(0.20) ≈ 1.61 (bad).
+   Why no sum over classes: the one-hot label is 1 for the true class and 0 for every other class, so only the true-class term survives.
+   (Exam symbol you may see: L = − Σ_c y_c log p_c.)
+Predicted class = the class with the largest softmax probability (argmax is only a short name).
 
 Design justifications (full sentences to earn marks):
 1) RGB input: metal reflections and plastic colour tint are useful cues, so 3 colour channels are better than gray for this task.

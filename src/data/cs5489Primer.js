@@ -124,7 +124,7 @@ export const cs5489Primer = {
         'After softmax, choose the class with the highest probability. That is the model’s prediction. The short math name is argmax. You can always write the plain sentence instead of symbols.',
       examWord: 'predicted class; argmax means “index of the maximum”',
       example:
-        'Probabilities: metal 0.659, plastic 0.242, neither 0.099.\nPredicted class = metal.\n\nSymbol form you may see: predicted class = argmax_c p_c\nEveryday words: choose class c with the largest p_c.',
+        'Probabilities: metal 0.659, plastic 0.242, neither 0.099.\nPredicted class = metal.\n\nEveryday words: Predicted class = the class with the largest softmax probability.\n(Exam symbol you may see: predicted class = argmax_c p_c.)',
     },
     {
       id: 'ce',
@@ -133,7 +133,7 @@ export const cs5489Primer = {
         'During training we need a number that says how bad a guess is. Cross-entropy loss is large when the model is confident about the wrong class. Lower loss is better. You will usually write the formula and say you minimise it.',
       examWord: 'categorical cross-entropy loss',
       example:
-        'Suppose the true class is metal, so the true one-hot label is [1, 0, 0].\n\nCase A: model says p_metal = 0.70\nLoss contribution ≈ − log(0.70) ≈ 0.357 (better).\n\nCase B: model says p_metal = 0.20\nLoss contribution ≈ − log(0.20) ≈ 1.609 (worse).\n\nFormula to copy:\nL = − Σ_c y_c log p_c\nOnly the true class term survives because other y_c are 0.\n\nMemorisable sentence:\n“I train with cross-entropy between the softmax probabilities and the one-hot label.”',
+        'Suppose the true class is metal, so the true one-hot label is [1, 0, 0].\n\nCase A: model says p_metal = 0.70\nLoss contribution ≈ − log(0.70) ≈ 0.357 (better).\n\nCase B: model says p_metal = 0.20\nLoss contribution ≈ − log(0.20) ≈ 1.609 (worse).\n\nFormula to copy (everyday words):\nCross-entropy loss = minus the logarithm of the probability the model gave to the TRUE class. Lower is better.\nWhy no sum over classes: the one-hot label is 1 for the true class and 0 for every other class, so only the true-class term survives.\n(Exam symbol you may see: L = − Σ_c y_c log p_c.)\n\nMemorisable sentence:\n“I train with cross-entropy between the softmax probabilities and the one-hot label.”',
     },
     {
       id: 'overfit-aug',

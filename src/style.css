@@ -150,6 +150,30 @@ a { color: var(--accent); }
   border-radius: 10px;
   margin: 8px 0;
 }
+/* Plain-words reading under a symbolic formula in the dark formula bar */
+.formula-note {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #d6e2f0;
+}
+
+/* "Where every number in the architecture table comes from" walkthrough */
+.walkthrough {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 2px solid #1f4e79;
+  border-radius: 14px;
+  background: #f8fbff;
+}
+.walkthrough h3 { margin-top: 0; }
+.walkthrough h4 { margin: 16px 0 6px; }
+.walkthrough p { line-height: 1.55; }
+.walkthrough .walk-list { padding-left: 1.2rem; }
+.walkthrough .walk-list li { margin: 6px 0; line-height: 1.5; }
+
 .worked { border-left: 4px solid var(--accent); padding-left: 12px; margin-top: 12px; }
 .worked ol { margin: 8px 0 0; padding-left: 18px; }
 
@@ -254,7 +278,8 @@ table.stats th, table.stats td { text-align: left; padding: 8px 6px; border-bott
   overflow-x: auto;
 }
 .answer-book-label {
-  display: inline-block;
+  display: block;
+  width: fit-content;
   background: #f0ad4e;
   color: #1c2430;
   font-weight: 700;

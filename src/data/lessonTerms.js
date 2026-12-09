@@ -46,7 +46,7 @@ const EXTRA = {
     examWord: 'posterior P(C|x)',
     plain:
       'Combine prior and likelihood with Bayes rule. Pick the class with the largest posterior (or largest log likelihood + log prior).',
-    example: 'P(C|x) ∝ P(x|C) P(C). Then choose argmax_C of that product.',
+    example: 'P(C|x) ∝ P(x|C) P(C). Then pick the class with the largest value of that product.',
   },
   map: {
     id: 'map',
@@ -54,7 +54,7 @@ const EXTRA = {
     examWord: 'MAP = maximum a posteriori',
     plain:
       'Choose the class that maximises the posterior. On the exam you often maximise log P(x|C) + log P(C) instead of the raw product.',
-    example: 'Decide C* = argmax_C [log P(x|C) + log P(C)].',
+    example: 'For each class, add log(likelihood) + log(prior). Pick the class with the largest total.',
   },
   naiveBayes: {
     id: 'naiveBayes',
@@ -126,7 +126,7 @@ const EXTRA = {
     examWord: 'MSE',
     plain:
       'Average of squared gaps between predicted numbers and true numbers. Lower is better for regression.',
-    example: 'MSE = (1/n) Σ (y_i − ŷ_i)².',
+    example: 'MSE = (1/n) Σ (y_i − ŷ_i)². In words: square each gap (true minus predicted), add them up, divide by n.',
   },
   biasVariance: {
     id: 'biasVariance',
@@ -158,7 +158,7 @@ const EXTRA = {
     examWord: 'K-means clustering',
     plain:
       'Pick K centres. Assign each point to the nearest centre. Move each centre to the mean of its points. Repeat until stable.',
-    example: 'Objective: minimise Σ ||x_i − μ_{cluster(i)}||².',
+    example: 'Objective: minimise Σ ||x_i − μ_{cluster(i)}||². In words: add up the squared distance from every point to its own cluster centre.',
   },
   em: {
     id: 'em',
@@ -366,7 +366,7 @@ const EXTRA = {
     examWord: 'e2e delay',
     plain:
       'Add transmission on each link, propagation on each link, and any processing (and queuing if given). Keep units in seconds, then convert to ms if asked.',
-    example: 'd = Σ (L/R_i) + Σ (d_i/s) + Σ d_proc.',
+    example: 'd = Σ (L/R_i) + Σ (d_i/s) + Σ d_proc. In words: add the transmission time L/R of every link, the propagation time of every link, and every processing delay.',
   },
   httpTx: {
     id: 'httpTx',
@@ -589,15 +589,15 @@ const LESSON_FORMULA_CHIPS = {
     'predict = largest softmax share',
   ],
   'n-primer': ['d_trans = L/R', 'd_prop = d/s', 'usable hosts = 2^(host bits)−2'],
-  'm-bayes': ['P(C|x) ∝ P(x|C)P(C)', 'argmax [log P(x|C)+log P(C)]'],
+  'm-bayes': ['P(C|x) ∝ P(x|C)P(C)', 'Pick the class with the largest log(likelihood) + log(prior)'],
   'm-discriminative': ['σ(z)=1/(1+e^{−z})', 'soft-margin: ½||w||² + C Σξ'],
   'm-nonlinear': ['RBF: exp(−γ||x−x′||²)'],
-  'm-regression': ['MSE = (1/n)Σ(y−ŷ)²'],
-  'm-unsupervised': ['PCA eigenvectors', 'K-means Σ||x−μ||²'],
-  'm-nn': ['predict = argmax softmax', 'CE = −Σ y log p'],
+  'm-regression': ['MSE = (1/n)Σ(y−ŷ)² · in words: average of the squared gaps between true and predicted numbers'],
+  'm-unsupervised': ['PCA eigenvectors', 'K-means: add up squared distances from each point to its cluster centre'],
+  'm-nn': ['Predicted class = the class with the largest softmax probability', 'Cross-entropy loss = minus log of the probability given to the TRUE class (lower is better)'],
   'm-cnn': ['out = floor((in+2p−k)/s)+1', 'flatten = H×W×C'],
   'm-cnn-train': ['label-preserving aug', 'train/val gap → overfit'],
-  'm-5489-exam-pattern': ['out = floor((in+2p−k)/s)+1', 'CE = −Σ y log p'],
+  'm-5489-exam-pattern': ['out = floor((in+2p−k)/s)+1 · in words: output side = floor((input side + 2 × padding − filter side) ÷ stride) + 1', 'Cross-entropy loss = minus log of the probability given to the TRUE class (lower is better)'],
   'm-sliding-multitask': ['L = λ1 L_cls + λ2 L_park + λ3 L_angle'],
   'n-overview': ['L/R', 'd/s', 'nodal = proc+queue+trans+prop'],
   'n-packet-switch': ['P(K=k)=C(N,k)p^k(1−p)^{N−k}', 'queue if k·r > R'],
@@ -615,9 +615,9 @@ const LESSON_FORMULA_CHIPS = {
   'n-gbn-sr': ['GBN cumulative ACK', 'SR per-packet ACK'],
   'n-aloha-mac': ['P_succ = Np(1−p)^{N−1}', 'p*=1/N'],
   'n-prefix-arp': ['longest prefix', 'remote: MAC=gateway'],
-  'n-e2e-numeric': ['Σ L/R + Σ d/s + Σ proc'],
+  'n-e2e-numeric': ['Σ L/R + Σ d/s + Σ proc · in words: add transmission L/R, propagation d/s and processing of every link on the path'],
   'practice-csn': ['L/R', 'd/s', 'Timeout=EstRTT+4·DevRTT'],
-  'practice-mnc': ['out=floor((in+2p−k)/s)+1', 'CE=−Σ y log p'],
+  'practice-mnc': ['out=floor((in+2p−k)/s)+1 · in words: output side = floor((input side + 2 × padding − filter side) ÷ stride) + 1', 'Cross-entropy loss = minus log of the probability given to the TRUE class (lower is better)'],
   'review-w1': ['L/R', 'd/s', 'softmax shares add to 1'],
   'review-w2': ['cwnd rules', 'out size formula'],
   'mock-exam': ['formula → numbers → box units'],

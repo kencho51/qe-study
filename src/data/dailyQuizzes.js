@@ -1502,7 +1502,7 @@ export const dailyQuizzes = {
         prompt: 'On the softmax bar chart, the predicted class is:',
         choices: ['The smallest bar', 'The largest probability bar', 'Always “neither”', 'Random'],
         answer: 1,
-        explain: 'On a softmax bar chart, the predicted class is the tallest bar: that is argmax over the softmax shares.',
+        explain: 'On a softmax bar chart, the predicted class is the tallest bar: the class with the largest softmax probability (argmax is only a short name for “pick the largest”).',
         explainDiagram: 'softmaxArgmax',
         whyWrong: [
           'The shortest bar is the least likely class.',
@@ -2317,7 +2317,7 @@ export const dailyQuizzes = {
         prompt: 'CE for one-hot y and softmax p is:',
         choices: ['Σ y log p', '−Σ y log p', 'L/R', '4 DevRTT'],
         answer: 1,
-        explain: 'For one-hot label y and softmax prediction p, cross-entropy for that example reduces to −log p_y (the negative log probability of the correct class).',
+        explain: 'Choice B, −Σ y log p, is categorical cross-entropy. In plain words: cross-entropy loss = minus the logarithm of the probability the model gave to the TRUE class. Lower is better. The sum Σ adds one term per class, but the one-hot label y is 1 only for the true class and 0 for all others, so only the true-class term is left. If the true class got 0.70, loss = −log(0.70) ≈ 0.36 (good). If it got 0.20, loss = −log(0.20) ≈ 1.61 (bad).',
         explainDiagram: 'softmaxArgmax',
         whyWrong: [
           '−p_y without log is not CE.',

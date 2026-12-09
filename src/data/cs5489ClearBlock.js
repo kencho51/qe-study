@@ -33,7 +33,7 @@ export const cs5489ClearBlock = {
         'Flatten: turn the last grids into one long list (primer card 9).',
         'Dense / fully connected stage: mix the list into 3 raw class scores (primer cards 10–11). MLP is only a nickname for stacked dense stages. Prefer “dense layers.”',
         'Softmax: turn raw scores into shares that add to 1 (primer card 12).',
-        'Predicted class: choose the class with the highest share (primer card 13). Symbol argmax_c p_c means the same thing.',
+        'Predicted class: choose the class with the highest share (primer card 13). Argmax is only a short name for “pick the largest”.',
         'Cross-entropy: training penalty comparing those shares to the true label (primer card 14).',
         'Size formula: out = floor((in + 2p − k)/s) + 1. in=input size, p=padding, k=filter size, s=stride, floor=round down.',
       ],
@@ -71,9 +71,11 @@ Flatten working:
 256 × 128 = 32768.
 
 Loss (everyday words: penalty for wrong confident guesses):
-L = − Σ_c y_c log p_c   (categorical cross-entropy)
-Predicted class = class with largest p_c
-(short name: argmax_c p_c).
+Cross-entropy loss = minus the logarithm of the probability the model gave to the TRUE class. Lower is better.
+Worked: if the true class got 0.70, loss = −log(0.70) ≈ 0.36 (good). If it got 0.20, loss = −log(0.20) ≈ 1.61 (bad).
+Why no sum over classes: the one-hot label is 1 for the true class and 0 for every other class, so only the true-class term survives.
+(Exam symbol you may see: L = − Σ_c y_c log p_c.)
+Predicted class = the class with the largest softmax probability (argmax is only a short name).
 
 Why RGB: colour/reflections help metal vs plastic.
 Why MaxPool: less compute; small shifts hurt less.

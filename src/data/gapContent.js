@@ -147,8 +147,8 @@ export const gapLessons = {
     ],
     formulas: [
       'tx = L / R',
-      'Non-persist serial (common exam accounting): Σ_objects (2·RTT + L_i/R) with DNS extra if required',
-      'Persistent (no DNS): (2·RTT + L_html/R) + Σ_extra (RTT + L_j/R)   [check the paper’s exact handshake counting]',
+      'Non-persist serial (common exam accounting): Σ_objects (2·RTT + L_i/R) with DNS extra if required<br><span class="formula-note">In words (Σ = add up): for each object, add 2 RTTs plus that object’s transmission time L/R, then add those per-object totals for all objects.</span>',
+      'Persistent (no DNS): (2·RTT + L_html/R) + Σ_extra (RTT + L_j/R)   [check the paper’s exact handshake counting]<br><span class="formula-note">In words (Σ = add up): pay 2 RTTs plus transmission for the HTML, then for each extra object add one RTT plus that object’s transmission time.</span>',
     ],
     worked: {
       title: 'Original analogue: HTML + 6 images with L/R',
@@ -262,7 +262,7 @@ export const gapLessons = {
       },
     ],
     formulas: [
-      'Store-and-forward: d = Σ (L/R_i) + Σ (d_prop,i) + Σ d_proc',
+      'Store-and-forward: d = Σ (L/R_i) + Σ (d_prop,i) + Σ d_proc<br><span class="formula-note">In words (Σ = add up): add the transmission time L/R of every link on the path, add the propagation time of every link, and add every processing delay.</span>',
       'd_prop = distance / s',
     ],
     worked: {
@@ -297,7 +297,7 @@ export const gapLessons = {
     ],
     formulas: [
       'out = floor((in + 2p − k)/s) + 1',
-      'CE = −Σ_c y_c log p_c',
+      'Cross-entropy loss = minus the logarithm of the probability the model gave to the TRUE class. Lower is better.<br><span class="formula-note">Worked: if the true class got 0.70, loss = −log(0.70) ≈ 0.36 (good). If it got 0.20, loss = −log(0.20) ≈ 1.61 (bad). Why no sum over classes: the one-hot label is 1 for the true class and 0 for every other class, so only the true-class term survives. Exam symbol you may see: L = −Σ_c y_c log p_c.</span>',
       'Binary case may use sigmoid + BCE',
     ],
     worked: {
@@ -355,7 +355,7 @@ export const examAnalogues = [
         id: 'a',
         skill: 'calculation',
         prompt: 'Six users share a 6 Mbps link. Each sends at 3 Mbps when active, active with p=0.25. Under packet switching, for which k does the queue grow? Write the expression for the fraction of time the queue grows (Binomial).',
-        method: 'Queue grows when 3k>6 ⇒ k≥3. Fraction = Σ_{k=3..6} C(6,k) 0.25^k 0.75^{6−k}.',
+        method: 'Queue grows when 3k>6 ⇒ k≥3. Fraction = Σ_{k=3..6} C(6,k) 0.25^k 0.75^{6−k}. In words (Σ = add up): add the binomial chance of each unsafe number of active users, k = 3, 4, 5 and 6.',
       },
       {
         id: 'b',

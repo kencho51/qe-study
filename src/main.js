@@ -11,6 +11,7 @@ import { cs5489ClearBlock } from './data/cs5489ClearBlock.js';
 import { cs5489Primer } from './data/cs5489Primer.js';
 import { cs5222Primer } from './data/cs5222Primer.js';
 import { termsForLesson, formulaChipsForLesson } from './data/lessonTerms.js';
+import { archWalkthrough256Html, archWalkthrough128ShortHtml } from './data/archWalkthrough.js';
 import { loadState, markLessonComplete, markDayComplete, recordQuiz, resetProgress } from './lib/storage.js';
 import { renderDiagram } from './lib/diagrams.js';
 import { mountChart, destroyCharts, interactives, remountChart } from './lib/charts.js';
@@ -48,6 +49,22 @@ function modelForLesson(lessonId) {
     getModelAnswer(map[lessonId]) ||
     null
   );
+}
+
+const ARCH_WALKTHROUGH_256_LESSONS = new Set(['m-cnn', 'm-5489-exam-pattern']);
+const ARCH_WALKTHROUGH_128_LESSONS = new Set(['practice-mnc']);
+
+function archWalkthroughForLesson(lessonId) {
+  if (ARCH_WALKTHROUGH_256_LESSONS.has(lessonId)) {
+    return archWalkthrough256Html
+      .replace(
+        '__DIAGRAMS_SIZE__',
+        renderDiagram('spatialSizeCalc') + renderDiagram('maxpoolDownsample') + renderDiagram('flattenProduct')
+      )
+      .replace('__DIAGRAMS_RF__', renderDiagram('receptiveFieldGrow'));
+  }
+  if (ARCH_WALKTHROUGH_128_LESSONS.has(lessonId)) return archWalkthrough128ShortHtml;
+  return '';
 }
 
 function renderModelAnswer(model) {
@@ -508,6 +525,8 @@ function renderCs5489FocusDesk(les) {
       </table>
     </div>
 
+    ${archWalkthrough128ShortHtml}
+
     <h3>3. Tiny number examples (tables)</h3>
     ${renderDiagram('reluBeforeAfter')}
     <div class="focus-table-wrap">
@@ -714,6 +733,7 @@ function renderLesson(id) {
           : ''
       }
       ${renderModelAnswer(modelForLesson(les.id))}
+      ${archWalkthroughForLesson(les.id)}
       ${renderVisuals(les)}
   `;
   return `
@@ -989,6 +1009,7 @@ function renderCs5489ClearBlock() {
           <ol>${p.teach.map((s) => `<li>${s}</li>`).join('')}</ol>
         </div>
         <div class="answer-book"><div class="answer-book-label">Write this in the answer book</div>${escapeHtml(p.answerBook)}</div>
+        ${p.id === 'b1' ? archWalkthrough128ShortHtml : ''}
         <div class="mistakes"><strong>Common mistakes</strong><ul>${p.mistakes.map((x) => `<li>${x}</li>`).join('')}</ul></div>
       </div>
     </details>`
@@ -1030,6 +1051,7 @@ function renderStudio() {
           return `<details style="margin:12px 0; padding:10px; border:1px solid var(--line); border-radius:12px">
             <summary><strong>${model.title}</strong></summary>
             ${renderModelAnswer(model)}
+            ${key === 'm-5489-exam-pattern' ? archWalkthroughForLesson('m-5489-exam-pattern') : ''}
           </details>`;
         })
         .join('')}

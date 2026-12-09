@@ -357,7 +357,7 @@ export const lessons = {
     formulas: [
       'Multi-packet multi-link: T ≈ (N + P − 1)·(L/R)',
       'TimeoutInterval = EstimatedRTT + 4·DevRTT',
-      'Fraction of time queue grows = Σ_{k: k r > R} Binom(N,k,p)',
+      'Fraction of time queue grows = Σ_{k: k r > R} Binom(N,k,p)<br><span class="formula-note">In words (Σ = add up): add the chance of every “unsafe” number of active users k, meaning every k where k × user rate r is bigger than the link rate R.</span>',
       'Throughput ≈ W / RTT',
     ],
     diagram: 'storeForward',
@@ -394,7 +394,7 @@ export const lessons = {
     ],
     formulas: [
       'P(C|x) = P(x|C)P(C) / P(x)',
-      'Decide argmax_C [log P(x|C) + log P(C)]',
+      'Decide argmax_C [log P(x|C) + log P(C)]<br><span class="formula-note">In words: for each class C, add log(likelihood) + log(prior). Pick the class with the largest total.</span>',
     ],
     diagram: 'bayesFlow',
     chart: 'gaussianBoundary',
@@ -420,8 +420,8 @@ export const lessons = {
     ],
     formulas: [
       'σ(z) = 1 / (1 + e^{-z})',
-      'Log loss ≈ −[y log p + (1−y) log(1−p)]',
-      'Soft-margin idea: minimize ½||w||² + C Σ ξ_i',
+      'Log loss ≈ −[y log p + (1−y) log(1−p)]<br><span class="formula-note">In words: binary cross-entropy for yes/no tasks = minus the logarithm of the probability the model gave to the TRUE answer. Lower is better.</span>',
+      'Soft-margin idea: minimize ½||w||² + C Σ ξ_i<br><span class="formula-note">In words (Σ = add up): keep the margin wide, and add up a penalty for every point that is inside the margin or on the wrong side. C sets how heavy that penalty is.</span>',
     ],
     diagram: 'margin',
     chart: 'regPath',
@@ -467,7 +467,7 @@ export const lessons = {
       },
     ],
     formulas: [
-      'MSE = (1/n) Σ (y_i − ŷ_i)²',
+      'MSE = (1/n) Σ (y_i − ŷ_i)²<br><span class="formula-note">In words (Σ = add up): for every example, square the gap between the true number y and the predicted number ŷ, add those squares, then divide by the number of examples n.</span>',
     ],
     diagram: null,
     chart: 'lossCurves',
@@ -493,7 +493,7 @@ export const lessons = {
     ],
     formulas: [
       'PCA: eigenvectors of the covariance matrix',
-      'K-means objective: Σ_i ||x_i − μ_{z_i}||²',
+      'K-means objective: Σ_i ||x_i − μ_{z_i}||²<br><span class="formula-note">In words (Σ = add up): for every point, square its distance to the centre of its own cluster, then add those up. Smaller is better.</span>',
     ],
     diagram: 'emLoop',
     chart: 'pcaVar',
@@ -522,8 +522,8 @@ export const lessons = {
       },
     ],
     formulas: [
-      'Predicted class = class with largest softmax probability (argmax is only a short name)',
-      'L = − Σ_c y_c log p_c   (cross-entropy; lower is better)',
+      'Predicted class = the class with the largest softmax probability (argmax is only a short name)',
+      'Cross-entropy loss = minus the logarithm of the probability the model gave to the TRUE class. Lower is better.<br><span class="formula-note">Worked: if the true class got 0.70, loss = −log(0.70) ≈ 0.36 (good). If it got 0.20, loss = −log(0.20) ≈ 1.61 (bad). Why no sum over classes: the one-hot label is 1 for the true class and 0 for every other class, so only the true-class term survives. Exam symbol you may see: L = −Σ_c y_c log p_c.</span>',
     ],
     worked: {
       title: 'Three raw scores → prediction',
@@ -560,7 +560,7 @@ export const lessons = {
     formulas: [
       'out = floor((in + 2p − k)/s) + 1',
       'Flatten length = H × W × C',
-      'Predicted class = class with largest p_c',
+      'Predicted class = the class with the largest softmax probability (argmax is only a short name)',
     ],
     worked: {
       title: 'One size step',
