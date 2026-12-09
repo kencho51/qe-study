@@ -603,3 +603,12 @@ table.focus-table tr:last-child td { border-bottom: 0; }
   margin: 6px 0;
   line-height: 1.45;
 }
+
+/* Rendered subscripts / superscripts produced from plain-text notation (y_c, 10^6) */
+sub, sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+}
+sub { vertical-align: -0.35em; }
+sup { vertical-align: 0.5em; }

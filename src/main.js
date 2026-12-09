@@ -16,6 +16,7 @@ import { loadState, markLessonComplete, markDayComplete, recordQuiz, resetProgre
 import { renderDiagram } from './lib/diagrams.js';
 import { mountChart, destroyCharts, interactives, remountChart } from './lib/charts.js';
 import { isAuthenticated, tryLogin, logout, authConfigStatus } from './lib/auth.js';
+import { renderMathNotation } from './lib/mathNotation.js';
 
 const lessons = { ...baseLessons, ...gapLessons };
 const quizzes = { ...topicQuizzes, ...dailyQuizzes };
@@ -1242,6 +1243,7 @@ function revealQuestion(card, q, response, { recordLabel = true } = {}) {
     ? `<details style="margin-top:10px" open><summary><strong>Full exam-style working</strong></summary>${renderModelAnswer(working)}</details>`
     : '';
   explain.innerHTML = `<div class="${ok ? 'result-ok' : 'result-bad'}">${ok ? 'Correct' : 'Not yet'}</div>${renderRichExplain(q)}${workingHtml}`;
+  renderMathNotation(explain);
   card.classList.add('revealed', ok ? 'correct' : 'wrong');
   if (q.type === 'mc') {
     card.querySelectorAll('label[data-choice]').forEach((lab) => {
@@ -1462,6 +1464,7 @@ function render() {
   }
   const wide = route.name === 'lesson';
   app.innerHTML = shell(bodyForRoute(), { wide });
+  renderMathNotation(app);
   bind();
 }
 
