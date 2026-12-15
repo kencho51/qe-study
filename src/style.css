@@ -612,3 +612,107 @@ sub, sup {
 }
 sub { vertical-align: -0.35em; }
 sup { vertical-align: 0.5em; }
+
+/* Sample papers */
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.sample-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.sample-card:hover {
+  border-color: #1f4e79;
+  box-shadow: 0 2px 8px rgba(31,78,121,0.12);
+}
+.sample-warn {
+  background: #fff6e8;
+  border: 1px solid #e6c98a;
+  border-left: 4px solid #c47d12;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.sample-part {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.sample-prompt {
+  margin-top: 10px;
+  line-height: 1.55;
+}
+.sample-figure {
+  margin: 12px 0;
+  overflow-x: auto;
+}
+.sample-svg {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  background: #fafafa;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.sample-figure-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.sample-figure-table th,
+.sample-figure-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.sample-figure-table th {
+  background: #eef4fb;
+}
+.sample-answer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 14px;
+  margin-top: 10px;
+}
+@media (max-width: 900px) {
+  .sample-answer-grid { grid-template-columns: 1fr; }
+}
+.exam-answer {
+  background: #f4f8f4;
+  border: 1px solid #c5d6c5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  line-height: 1.55;
+}
+.sample-key {
+  margin-top: 8px;
+  padding: 8px 10px;
+  background: #eef4fb;
+  border-radius: 8px;
+}
+.remaining-path-banner {
+  margin-top: 16px;
+  border-left: 4px solid #1f4e79;
+}
+.sample-block {
+  margin-top: 16px;
+}

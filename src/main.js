@@ -1,5 +1,6 @@
 import './style.css';
 import { examInfo } from './data/exam.js';
+import { samplePapers, remainingStudyPath, getSamplePaper, listSamplePaperLinks } from './data/samplePapers.js';
 import { schedule, todayISO, getDayByISO } from './data/schedule.js';
 import { lessons as baseLessons } from './data/lessons.js';
 import { quizzes as topicQuizzes } from './data/quizzes.js';
@@ -226,6 +227,7 @@ function shell(content, { wide = false } = {}) {
         <button data-nav="course" data-course="cs5222" class="${route.name === 'course' && route.course === 'cs5222' ? 'active' : ''}">CS5222 Networks</button>
         <button data-nav="course" data-course="cs5489" class="${route.name === 'course' && route.course === 'cs5489' ? 'active' : ''}">CS5489 ML</button>
         <button data-nav="studio" class="${route.name === 'studio' ? 'active' : ''}">Past-paper studio</button>
+        <button data-nav="samples" class="${route.name === 'samples' || route.name === 'sample-paper' ? 'active' : ''}">Sample papers</button>
         <button data-nav="coverage" class="${route.name === 'coverage' ? 'active' : ''}">Coverage audit</button>
         <button data-nav="progress" class="${route.name === 'progress' ? 'active' : ''}">Progress</button>
         <button data-nav="exam" class="${route.name === 'exam' ? 'active' : ''}">Exam rules</button>
@@ -342,7 +344,7 @@ function renderToday() {
         <span class="chip ${p.pct >= 1 ? 'ok' : p.pct > 0 ? 'warn' : ''}">${Math.round(p.pct * 100)}% day</span>
       </div>
     </div>
-    ${beginnerHowCard()}${renderDayPanels(day)}`;
+    ${beginnerHowCard()}<section class="card remaining-path-banner"><h2>Remaining path to exam (from 15 Dec)</h2><p>Use <strong>Sample papers</strong> for real CS5222 Q1 and CS5489 Q3(b) drills. Pass 54.5/100. Exam Wed 30 Dec 2026, 14:00–16:00 HKT, LT-5.</p><p><button class="btn primary" data-nav="samples">Open sample papers</button></p></section>${renderDayPanels(day)}`;
 }
 
 function renderSchedule() {
@@ -1128,6 +1130,83 @@ function renderCoverage() {
     </section>`;
 }
 
+
+function renderSamplePart(part) {
+  const fig = part.figureHtml ? `<div class="sample-figure">${part.figureHtml}</div>` : '';
+  return `<details class="sample-part studio-part">
+    <summary><strong>${part.label}</strong> <span class="muted">[${part.marks} marks] · try first, then reveal</span></summary>
+    <div class="sample-prompt">${part.promptHtml}</div>
+    ${fig}
+    <details class="sample-reveal">
+      <summary class="btn" style="display:inline-block;margin:10px 0">Show answer and explanation</summary>
+      <div class="sample-answer-grid">
+        <div>
+          <h4>Exam-book answer (copy this shape)</h4>
+          ${part.examAnswerHtml}
+        </div>
+        <div>
+          <h4>Plain explanation</h4>
+          <div class="explain-teach">${part.explainHtml}</div>
+          ${part.keyResult ? `<p class="sample-key"><strong>Key check:</strong> ${part.keyResult}</p>` : ''}
+        </div>
+      </div>
+    </details>
+  </details>`;
+}
+
+function renderSampleBlock(block) {
+  return `<section class="card sample-block">
+    <h2>${block.title} <span class="muted">[${block.marks} marks]</span></h2>
+    ${block.parts.map(renderSamplePart).join('')}
+  </section>`;
+}
+
+function renderSamplesIndex() {
+  const cards = samplePapers.map((p) => `
+    <button class="sample-card" data-open-sample="${p.id}">
+      <strong>${p.title}</strong>
+      <span class="muted">${p.dateLabel}</span>
+      <span>CS5222 Q1 · ${p.cs5222.parts.length} parts</span>
+      <span>CS5489 Q3(b) · ${p.cs5489.parts.length} parts</span>
+    </button>`).join('');
+  const path = remainingStudyPath.map((d) => `
+    <tr>
+      <td>${d.dateISO.slice(5)}</td>
+      <td>${d.title}</td>
+      <td>${d.do}</td>
+      <td>${d.paperId ? `<button class="btn" data-open-sample="${d.paperId}">Open</button>` : '—'}</td>
+    </tr>`).join('');
+  return `
+    <section class="card">
+      <h1>Sample papers</h1>
+      <p>Four real past papers. Each page extracts <strong>CS5222 Question 1</strong> and <strong>CS5489 Question 3 part (b)</strong> only. Try each subquestion before revealing the answer.</p>
+      <div class="sample-warn"><strong>Grading rule:</strong> Do not attempt Question 3 part (a) CS5487. If both parts are written, only part (a) is graded.</div>
+      <div class="sample-grid">${cards}</div>
+    </section>
+    <section class="card" style="margin-top:16px">
+      <h2>Remaining path (15 Dec – 30 Dec 2026 HKT)</h2>
+      <p class="muted">Keeps your existing day ids. Points daily work at these sample papers.</p>
+      <table class="sample-figure-table">
+        <thead><tr><th>Date</th><th>Focus</th><th>Do this</th><th>Paper</th></tr></thead>
+        <tbody>${path}</tbody>
+      </table>
+    </section>`;
+}
+
+function renderSamplePaper(id) {
+  const paper = getSamplePaper(id);
+  if (!paper) return `<section class="card"><p>Unknown sample paper.</p><button class="btn" data-nav="samples">Back</button></section>`;
+  return `
+    <section class="card">
+      <button class="btn" data-nav="samples">All sample papers</button>
+      <h1 style="margin-top:12px">${paper.title}</h1>
+      <p class="muted">${paper.dateLabel}</p>
+      ${paper.introHtml}
+    </section>
+    ${renderSampleBlock(paper.cs5222)}
+    ${renderSampleBlock(paper.cs5489)}`;
+}
+
 function bodyForRoute() {
   switch (route.name) {
     case 'today':
@@ -1142,6 +1221,10 @@ function bodyForRoute() {
       return renderQuiz(route.quizId);
     case 'studio':
       return renderStudio();
+    case 'samples':
+      return renderSamplesIndex();
+    case 'sample-paper':
+      return renderSamplePaper(route.paperId);
     case 'coverage':
       return renderCoverage();
     case 'progress':
@@ -1272,6 +1355,11 @@ function bind() {
       else navigate({ name });
     });
   });
+
+  app.querySelectorAll('[data-open-sample]').forEach((el) => {
+    el.addEventListener('click', () => navigate({ name: 'sample-paper', paperId: el.getAttribute('data-open-sample') }));
+  });
+
   app.querySelectorAll('[data-open-lesson]').forEach((el) => {
     el.addEventListener('click', () => navigate({ name: 'lesson', lessonId: el.getAttribute('data-open-lesson') }));
   });
