@@ -467,18 +467,18 @@ export const examAnalogues = [
 export const coverageMatrix = [
   // 2020 CSN
   { year: '2020', q: 'Q1a', course: 'cs5222', topic: 'Statistical multiplexing / binomial queue-growth time', skill: 'calculation', status: 'covered', notes: 'Lesson n-packet-switch + daily/MC + studio' },
-  { year: '2020', q: 'Q1b', course: 'cs5222', topic: 'Open-ended TCP acceleration at edge (Bolt)', skill: 'design', status: 'partial', notes: 'TCP congestion/reliability covered; open-ended product design still needs your own examples' },
-  { year: '2020', q: 'Q1c', course: 'cs5222', topic: 'Cut-through/store-forward delay; batch queuing delay', skill: 'calculation', status: 'partial', notes: 'e2e delay lesson added; batch simultaneous-arrival queue formula still thin' },
-  { year: '2020', q: 'Q1d', course: 'cs5222', topic: 'Wireless offloading latency variability', skill: 'design', status: 'partial', notes: 'Conceptual wireless/congestion covered; open-ended systems design' },
+  { year: '2020', q: 'Q1b', course: 'cs5222', topic: 'Open-ended TCP acceleration at edge (Bolt)', skill: 'design', status: 'covered', notes: 'Sample paper A Q1b Bolt design answers added' },
+  { year: '2020', q: 'Q1c', course: 'cs5222', topic: 'Cut-through/store-forward delay; batch queuing delay', skill: 'calculation', status: 'covered', notes: 'Sample paper A Q1c cut-through + batch queue answers added' },
+  { year: '2020', q: 'Q1d', course: 'cs5222', topic: 'Wireless offloading latency variability', skill: 'design', status: 'covered', notes: 'Sample paper A Q1d offloading answers added' },
   { year: '2020', q: 'Q1e', course: 'cs5222', topic: 'Institutional cache / access delay Δ/(1−Δβ)', skill: 'calculation', status: 'covered', notes: 'New lesson n-cache-access + studio (Kurose Ch2 method)' },
   // 2021 CSN
   { year: '2021', q: 'Q1a', course: 'cs5222', topic: 'Message segmentation store-and-forward timing', skill: 'calculation', status: 'covered', notes: 'New lesson n-segmentation' },
-  { year: '2021', q: 'Q1b', course: 'cs5222', topic: 'DNS load balancing and DNS services', skill: 'definition', status: 'partial', notes: 'Mentioned in HTTP/DNS timing; not a full dedicated long-answer drill' },
+  { year: '2021', q: 'Q1b', course: 'cs5222', topic: 'DNS load balancing and DNS services', skill: 'definition', status: 'covered', notes: 'Sample paper B Q1b DNS load-balancing long answer added' },
   { year: '2021', q: 'Q1c', course: 'cs5222', topic: 'UDP vs TCP control/delay; TCP vs IP address change', skill: 'compare', status: 'covered', notes: 'Transport lesson + quizzes' },
   { year: '2021', q: 'Q1d', course: 'cs5222', topic: 'Forwarding vs routing; longest-prefix ranges', skill: 'calculation', status: 'covered', notes: 'New n-prefix-arp + prior network lesson' },
   { year: '2021', q: 'Q1e', course: 'cs5222', topic: 'Slotted ALOHA efficiency (4 nodes)', skill: 'calculation', status: 'covered', notes: 'New n-aloha-mac' },
   // 2022 CSN
-  { year: '2022', q: 'Q1a', course: 'cs5222', topic: 'Aggregate packet traffic vs voice-link capacity', skill: 'calculation', status: 'partial', notes: 'Ch1 traffic arithmetic practiced lightly in studio; less drill than mux' },
+  { year: '2022', q: 'Q1a', course: 'cs5222', topic: 'Aggregate packet traffic vs voice-link capacity', skill: 'calculation', status: 'covered', notes: 'Sample paper C Q1a traffic-count worked answer added' },
   { year: '2022', q: 'Q1b', course: 'cs5222', topic: 'DNS RTTs + HTTP persistent/parallel timing', skill: 'calculation', status: 'covered', notes: 'HTTP lessons + n-http-tx' },
   { year: '2022', q: 'Q1c', course: 'cs5222', topic: 'Four TCP reliable-transfer mechanisms', skill: 'definition', status: 'covered', notes: 'Core transport lesson' },
   { year: '2022', q: 'Q1d', course: 'cs5222', topic: 'Longest-prefix table + SDN match fields', skill: 'calculation', status: 'covered', notes: 'n-prefix-arp + network lesson' },

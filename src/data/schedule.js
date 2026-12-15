@@ -4,6 +4,8 @@
  */
 export const STUDY_START = '2026-12-08';
 export const EXAM_DAY = '2026-12-30';
+/** Remaining drills from 15 Dec use Sample papers nav. */
+export const SAMPLE_PAPERS_NOTE = 'From 15 Dec, prefer Sample papers for real Q1/Q3(b) wording.';
 
 export const schedule = [
   {
@@ -100,7 +102,7 @@ export const schedule = [
     lessonIds: ['practice-mnc', 'm-cnn-train'],
     checkpointIds: ['q-m-cnn-train'],
     dailyQuizId: 'daily-d23',
-    tips: 'Mark yourself with the studio checklist. Redo any failed part tonight.',
+    tips: 'Mark yourself with the studio checklist. Redo any failed part tonight. Mark with studio checklist, then compare weak parts to Sample paper C bottles.',
   },
   {
     id: 'd16',
@@ -112,7 +114,7 @@ export const schedule = [
     lessonIds: ['n-transport', 'n-gbn-sr'],
     checkpointIds: ['q-n-transport'],
     dailyQuizId: 'daily-d12',
-    tips: 'Show every EstimatedRTT/DevRTT line.',
+    tips: 'Show every EstimatedRTT/DevRTT line. Show every EstimatedRTT/DevRTT line. Then drill Sample paper D Question 1(c).',
   },
   {
     id: 'd17',
@@ -136,7 +138,7 @@ export const schedule = [
     lessonIds: ['n-congestion'],
     checkpointIds: ['q-n-congestion'],
     dailyQuizId: 'daily-d15',
-    tips: 'Use the interactive cwnd plot. Write interval answers like the exam.',
+    tips: 'Use the interactive cwnd plot. Write interval answers like the exam. Read cwnd from Sample paper D Question 1(d) figure sketch.',
   },
   {
     id: 'd19',
@@ -196,7 +198,7 @@ export const schedule = [
     lessonIds: ['practice-mnc'],
     checkpointIds: ['q-practice-mnc'],
     dailyQuizId: 'daily-d22',
-    tips: 'Use the studio checklist to self-mark. Redoing weak cells beats rereading.',
+    tips: 'Use the studio checklist to self-mark. Redoing weak cells beats rereading. Timed Sample paper C full 3(b), then reveal answers to mark.',
   },
   {
     id: 'd24',
@@ -208,7 +210,7 @@ export const schedule = [
     lessonIds: ['practice-csn'],
     checkpointIds: ['q-practice-csn'],
     dailyQuizId: 'daily-d25',
-    tips: 'Write on paper. Then open exam-book model answers only for wrong parts.',
+    tips: 'Write on paper. Then open exam-book model answers only for wrong parts. Timed Sample paper D full Question 1.',
   },
   {
     id: 'd25',
@@ -256,7 +258,7 @@ export const schedule = [
     lessonIds: ['mock-exam'],
     checkpointIds: ['q-mock'],
     dailyQuizId: 'daily-d28',
-    tips: 'Closed notes. Pen and paper. Target comfort above 54.5 with margin.',
+    tips: 'Closed notes. Pen and paper. Target comfort above 54.5 with margin. Closed notes. Use one CS5222 sample Q1 and one CS5489 sample 3(b).',
   },
   {
     id: 'd29',
