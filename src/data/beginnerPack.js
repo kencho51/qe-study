@@ -280,11 +280,14 @@ Final answer after three samples: TimeoutInterval ≈ 170.84 ms.`,
     'Go-Back-N vs Selective Repeat after a loss',
     'Pipelined reliability protocols send several packets before waiting. Go-Back-N (GBN) uses cumulative ACKs. Selective Repeat (SR) ACKs packets individually and can buffer out-of-order data.',
     [
+      'ACK convention on this page: a cumulative ACK names the next packet expected. Some sample answers instead name the last packet received in order. In the first sentence of an exam answer, state which convention you are using.',
       'A cumulative ACK says: “I have received everything up to this point; next I need packet number X.”',
       'If packet 5 is lost in GBN, later packets may arrive but a classic GBN receiver discards them and keeps asking for 5. The cumulative ACK does not advance past 5.',
       'In SR, packet 6 and 7 can be accepted and ACKed even if 5 is missing. Only 5 needs retransmission to fill the hole.',
     ],
     `Write this in the answer book
+
+ACK convention: this answer uses next-expected numbering. State that convention in the first sentence.
 
 Setup: sender window size 8. Sender has sent pkt0, pkt1, …, pkt7. Packet pkt5 is lost. No reordering.
 
@@ -319,9 +322,11 @@ Assume the figure shows cwnd vs transmission round for TCP Reno.
 
 (i) Slow start intervals:
 Identify rounds where cwnd rises steeply (approximately doubling). Write the round ranges, e.g. rounds 1–5 and rounds 18–20.
+These round ranges are examples only. Read the figure; do not copy these example numbers.
 
 (ii) Congestion avoidance intervals:
 Identify rounds where cwnd rises roughly linearly (+1 per round). Write those ranges, e.g. rounds 6–10 and 11–17.
+These round ranges are examples only. Read the figure; do not copy these example numbers.
 
 (iii) Loss at a marked round:
 If cwnd drops to 1 → loss detected by timeout.
