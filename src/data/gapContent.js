@@ -173,7 +173,7 @@ export const gapLessons = {
       },
       {
         heading: 'ACK behaviour to memorise',
-        body: 'GBN uses a cumulative ACK of the next expected in-order packet. After a hole, that cumulative ACK freezes. SR sends an ACK for each successfully received packet number, even if earlier numbers are still missing.',
+        body: 'ACK convention on this page: GBN uses a cumulative ACK of the next expected in-order packet. After a hole, that cumulative ACK freezes. Some sample answers instead name the last packet received in order. In the first sentence of an exam answer, state which convention you are using. SR sends an ACK for each successfully received packet number, even if earlier numbers are still missing.',
       },
     ],
     formulas: [
@@ -187,7 +187,7 @@ export const gapLessons = {
       steps: [
         'Sender window N=5. Sends packets 0,1,2,3,4.',
         'Packets 0 and 1 arrive. Packet 2 is lost. Packets 3 and 4 arrive.',
-        'GBN: receiver delivers 0,1 then discards 3 and 4 (waiting for 2). Sender keeps seeing cumulative ACK asking for 2. On timeout, resend 2,3,4 (and later new packets as the window allows).',
+        'GBN (next-expected ACK convention): receiver delivers 0,1 then discards 3 and 4 (waiting for 2). Sender keeps seeing cumulative ACK asking for 2. On timeout, resend 2,3,4 (and later new packets as the window allows). State this convention in the first sentence of an exam answer.',
         'SR: receiver ACKs 0,1,3,4 and buffers 3,4. On timeout, sender resends only 2. When 2 arrives, receiver delivers 2 then the buffered 3,4.',
       ],
     },

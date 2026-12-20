@@ -137,8 +137,8 @@ export const lessons = {
       },
     ],
     formulas: [
+      'DevRTT ← (1−β)·DevRTT + β·|SampleRTT − EstimatedRTT|   (apply first: use EstimatedRTT from before this update)',
       'EstimatedRTT ← (1−α)·EstimatedRTT + α·SampleRTT',
-      'DevRTT ← (1−β)·DevRTT + β·|SampleRTT − EstimatedRTT|',
       'TimeoutInterval ← EstimatedRTT + 4·DevRTT',
       'Throughput ≈ Window / RTT   (if window-limited)',
     ],

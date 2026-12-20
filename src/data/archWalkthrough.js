@@ -71,7 +71,7 @@ export const archWalkthrough256Html = `
   <div class="worked">
     <h4 style="margin-top:0">Quick intuition (why the grid shrinks)</h4>
     <ul class="walk-list">
-      <li><strong>Valid padding:</strong> a k×k filter loses (k − 1) pixels on each side. A 5×5 filter loses 4: 256 → 252. A 3×3 filter loses 2: 126 → 124.</li>
+      <li><strong>Valid padding:</strong> a k×k filter shrinks each side by k − 1 in total, which is (k − 1)/2 on each side. A 5×5 filter loses 4 in total: 256 → 252. A 3×3 filter loses 2 in total: 126 → 124.</li>
       <li><strong>Same padding:</strong> the size stays the same. Conv3: 62 → 62.</li>
       <li><strong>2×2 pool with stride 2</strong> the side becomes about half: 252 → 126, 124 → 62, 62 → 31.</li>
     </ul>

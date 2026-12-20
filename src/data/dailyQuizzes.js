@@ -590,8 +590,8 @@ export const dailyQuizzes = {
         answer: 1,
         explain: 'The usual textbook TimeoutInterval is EstimatedRTT + 4·DevRTT. EstimatedRTT is a smoothed average of SampleRTT. DevRTT tracks how much samples swing.',
         explainSteps: [
-          'Update EstimatedRTT from SampleRTT (EWMA).',
-          'Update DevRTT from |SampleRTT − EstimatedRTT|.',
+          'Update DevRTT from |SampleRTT − old EstimatedRTT| (use EstimatedRTT from before this update).',
+          'Then update EstimatedRTT from SampleRTT (EWMA).',
           'TimeoutInterval ≈ EstimatedRTT + 4·DevRTT.'
         ],
         explainDiagram: 'timeoutInterval',
@@ -675,7 +675,7 @@ export const dailyQuizzes = {
         prompt: 'Under classic GBN, if pkt5 is lost while pkt6 arrives, the cumulative ACK typically:',
         choices: ['Jumps to 7', 'Stays stuck requesting 5 / ACK up to before the gap', 'ACKs only MAC addresses', 'Becomes a NAT binding'],
         answer: 1,
-        explain: 'Go-Back-N (GBN) uses cumulative ACKs. If packet 5 is lost, the receiver keeps acknowledging up to the last in-order packet before the gap, so progress looks stuck requesting 5 even if 6 arrived.',
+        explain: 'Go-Back-N (GBN) uses cumulative ACKs. This quiz uses the next-expected convention: if packet 5 is lost, progress looks stuck requesting 5 even if 6 arrived. Some sample answers instead name the last packet received in order (here ACK4). In the first sentence of an exam answer, state which convention you are using.',
         explainDiagram: 'gbnVsSr',
         whyWrong: [
           'Cumulative ACK does not jump past a hole in classic GBN delivery.',
@@ -1716,7 +1716,7 @@ export const dailyQuizzes = {
         prompt: 'After a 5×5 valid convolution (no padding) on a 256-wide input with stride 1, the spatial size (output height/width) is:',
         choices: ['256', '252', '128', '5'],
         answer: 1,
-        explain: 'Spatial size means how tall and how wide the output grid is after a layer (height and width). Valid convolution means no padding: we do not add extra border pixels. With stride 1 (the default when the question does not say otherwise), the output shrinks by (kernel − 1) on each side.',
+        explain: 'Spatial size means how tall and how wide the output grid is after a layer (height and width). Valid convolution means no padding: we do not add extra border pixels. With stride 1 (the default when the question does not say otherwise), the output side shrinks by (kernel − 1) in total, which is (kernel − 1)/2 on each side.',
         explainSteps: [
           'Write the floor formula: out = floor((in − kernel) / stride) + 1 when padding = 0 (valid).',
           'Plug in the numbers: in = 256, kernel = 5, stride = 1.',
